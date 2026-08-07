@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Laboratorio } from '../model/Laboratorio';
 import { Computadora } from '../model/Computadora';
@@ -10,17 +10,6 @@ import { environment } from 'src/environment/environment';
 })
 export class LaboratorioService {
   private apiUrl = environment.url + '/api/laboratorios';
-  private httpOptions = {};
-
-  obtenerHeader() {
-    const token = localStorage.getItem('token') || '';
-
-    this.httpOptions = {
-      headers: new HttpHeaders({
-        Authorization: token,
-      }),
-    };
-  }
 
   constructor(private http: HttpClient) {}
 
@@ -36,43 +25,26 @@ export class LaboratorioService {
   }
 
   getLaboratorios(): Observable<Laboratorio[] | null> {
-    this.obtenerHeader();
-
-    return this.http.get<Laboratorio[]>(this.apiUrl, this.httpOptions);
+    return this.http.get<Laboratorio[]>(this.apiUrl);
   }
 
   getLaboratorio(id: number): Observable<Laboratorio | null> {
-    this.obtenerHeader();
-    return this.http.get<Laboratorio>(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.get<Laboratorio>(`${this.apiUrl}/${id}`);
   }
 
   getComputadorasByLaboratorioId(id: number): Observable<Computadora[] | null> {
-    this.obtenerHeader();
-    return this.http.get<Computadora[]>(
-      `${this.apiUrl}/${id}/computadoras`,
-      this.httpOptions,
-    );
+    return this.http.get<Computadora[]>(`${this.apiUrl}/${id}/computadoras`);
   }
 
   crearLaboratorio(Laboratorio: Laboratorio): Observable<{ id: number }> {
-    this.obtenerHeader();
-
-    return this.http.post<{ id: number }>(
-      this.apiUrl,
-      Laboratorio,
-      this.httpOptions,
-    );
+    return this.http.post<{ id: number }>(this.apiUrl, Laboratorio);
   }
 
   actualizarLaboratorio(id: number, Laboratorio: Laboratorio): Observable<any> {
-    this.obtenerHeader();
-
-    return this.http.put(`${this.apiUrl}/${id}`, Laboratorio, this.httpOptions);
+    return this.http.put(`${this.apiUrl}/${id}`, Laboratorio);
   }
 
   eliminarLaboratorio(id: number): Observable<any> {
-    this.obtenerHeader();
-
-    return this.http.delete(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 }

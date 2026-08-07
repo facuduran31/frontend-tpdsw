@@ -6,9 +6,8 @@ import { LoginService } from '../services/login.service';
 function verificarRol(rolEsperado: string) {
   const router = inject(Router);
   const loginService = inject(LoginService);
-  const token = localStorage.getItem('token') || '';
 
-  return loginService.verifyToken(token).pipe(
+  return loginService.verifyToken().pipe(
     map((response) => {
       if (response.usuarioAutenticado.tipoUsuario === rolEsperado) {
         return true;

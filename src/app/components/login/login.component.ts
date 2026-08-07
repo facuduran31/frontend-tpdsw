@@ -54,7 +54,7 @@ export class LoginComponent {
   validarSesionActiva() {
     const token = localStorage.getItem('token');
     if (token != null) {
-      this.loginService.verifyToken(token).subscribe((response) => {
+      this.loginService.verifyToken().subscribe((response) => {
         if (response.isTokenExpirado == true) {
           this.router.navigate(['']);
         } else {

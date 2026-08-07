@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Computadora } from '../model/Computadora';
 import { environment } from 'src/environment/environment';
@@ -9,17 +9,6 @@ import { environment } from 'src/environment/environment';
 })
 export class ComputadorasService {
   private apiUrl = environment.url + '/api/computadoras';
-  private httpOptions = {};
-
-  obtenerHeader() {
-    const token = localStorage.getItem('token') || '';
-
-    this.httpOptions = {
-      headers: new HttpHeaders({
-        Authorization: token,
-      }),
-    };
-  }
 
   constructor(private http: HttpClient) {}
 
@@ -34,36 +23,19 @@ export class ComputadorasService {
     }
   }
 
-  getMaquinasVirtuales(): Observable<Computadora[] | null> {
-    this.obtenerHeader();
-
-    return this.http.get<Computadora[]>(this.apiUrl, this.httpOptions);
-  }
-
   getComputadora(id: number): Observable<Computadora | null> {
-    this.obtenerHeader();
-
-    return this.http.get<Computadora>(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.get<Computadora>(`${this.apiUrl}/${id}`);
   }
 
   crearComputadora(Computadora: Computadora): Observable<{ id: number }> {
-    this.obtenerHeader();
-
-    return this.http.post<{ id: number }>(
-      this.apiUrl,
-      Computadora,
-      this.httpOptions,
-    );
+    return this.http.post<{ id: number }>(this.apiUrl, Computadora);
   }
 
   actualizarComputadora(id: number, Computadora: Computadora): Observable<any> {
-    this.obtenerHeader();
-    return this.http.put(`${this.apiUrl}/${id}`, Computadora, this.httpOptions);
+    return this.http.put(`${this.apiUrl}/${id}`, Computadora);
   }
 
   eliminarComputadora(id: number): Observable<any> {
-    this.obtenerHeader();
-
-    return this.http.delete(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 }

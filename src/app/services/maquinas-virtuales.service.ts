@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MaquinaVirtual } from '../model/MaquinaVirtual';
 import { environment } from 'src/environment/environment';
@@ -9,17 +9,6 @@ import { environment } from 'src/environment/environment';
 })
 export class MaquinasVirtualesService {
   private apiUrl = environment.url + '/api/maquinasvirtuales';
-  private httpOptions = {};
-
-  obtenerHeader() {
-    const token = localStorage.getItem('token') || '';
-
-    this.httpOptions = {
-      headers: new HttpHeaders({
-        Authorization: token,
-      }),
-    };
-  }
 
   constructor(private http: HttpClient) {}
 
@@ -38,47 +27,27 @@ export class MaquinasVirtualesService {
   }
 
   getMaquinasVirtuales(): Observable<MaquinaVirtual[] | null> {
-    this.obtenerHeader();
-
-    return this.http.get<MaquinaVirtual[]>(this.apiUrl, this.httpOptions);
+    return this.http.get<MaquinaVirtual[]>(this.apiUrl);
   }
 
   getMaquinaVirtual(id: number): Observable<MaquinaVirtual | null> {
-    this.obtenerHeader();
-
-    return this.http.get<MaquinaVirtual>(
-      `${this.apiUrl}/${id}`,
-      this.httpOptions,
-    );
+    return this.http.get<MaquinaVirtual>(`${this.apiUrl}/${id}`);
   }
 
   crearMaquinaVirtual(
     maquinaVirtual: MaquinaVirtual,
   ): Observable<{ id: number }> {
-    this.obtenerHeader();
-
-    return this.http.post<{ id: number }>(
-      this.apiUrl,
-      maquinaVirtual,
-      this.httpOptions,
-    );
+    return this.http.post<{ id: number }>(this.apiUrl, maquinaVirtual);
   }
 
   actualizarMaquinaVirtual(
     id: number,
     maquinaVirtual: MaquinaVirtual,
   ): Observable<any> {
-    this.obtenerHeader();
-    return this.http.put(
-      `${this.apiUrl}/${id}`,
-      maquinaVirtual,
-      this.httpOptions,
-    );
+    return this.http.put(`${this.apiUrl}/${id}`, maquinaVirtual);
   }
 
   eliminarMaquinaVirtual(id: number): Observable<any> {
-    this.obtenerHeader();
-
-    return this.http.delete(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 }

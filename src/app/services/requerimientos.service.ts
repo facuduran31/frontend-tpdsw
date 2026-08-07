@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Requerimiento } from '../model/Requerimiento';
@@ -9,17 +9,6 @@ import { environment } from 'src/environment/environment';
 })
 export class RequerimientosService {
   private apiUrl = environment.url + '/api/requerimientos';
-  private httpOptions = {};
-
-  obtenerHeader() {
-    const token = localStorage.getItem('token') || '';
-
-    this.httpOptions = {
-      headers: new HttpHeaders({
-        Authorization: token,
-      }),
-    };
-  }
 
   constructor(private http: HttpClient) {}
 
@@ -37,58 +26,32 @@ export class RequerimientosService {
     }
   }
 
-  getMaquinasVirtuales(): Observable<Requerimiento[] | null> {
-    this.obtenerHeader();
-
-    return this.http.get<Requerimiento[]>(this.apiUrl, this.httpOptions);
-  }
-
   getRequerimientos(): Observable<Requerimiento[] | null> {
-    this.obtenerHeader();
-    return this.http.get<Requerimiento[]>(this.apiUrl, this.httpOptions);
+    return this.http.get<Requerimiento[]>(this.apiUrl);
   }
 
   getRequerimiento(id: number): Observable<Requerimiento | null> {
-    this.obtenerHeader();
-    return this.http.get<Requerimiento>(
-      `${this.apiUrl}/${id}`,
-      this.httpOptions,
-    );
+    return this.http.get<Requerimiento>(`${this.apiUrl}/${id}`);
   }
 
   getRequerimientoByIdDocente(id: number): Observable<Requerimiento[] | null> {
-    this.obtenerHeader();
-    return this.http.get<Requerimiento[]>(
-      `${this.apiUrl}/docente/${id}`,
-      this.httpOptions,
-    );
+    return this.http.get<Requerimiento[]>(`${this.apiUrl}/docente/${id}`);
   }
 
   crearRequerimiento(requerimiento: Requerimiento): Observable<{ id: number }> {
-    this.obtenerHeader();
     requerimiento.legajoDocente = localStorage.getItem('legajo');
     requerimiento.estado = 'Pendiente';
-    return this.http.post<{ id: number }>(
-      this.apiUrl,
-      requerimiento,
-      this.httpOptions,
-    );
+    return this.http.post<{ id: number }>(this.apiUrl, requerimiento);
   }
 
   actualizarRequerimiento(
     id: number,
     requerimiento: Requerimiento,
   ): Observable<any> {
-    this.obtenerHeader();
-    return this.http.put(
-      `${this.apiUrl}/${id}`,
-      requerimiento,
-      this.httpOptions,
-    );
+    return this.http.put(`${this.apiUrl}/${id}`, requerimiento);
   }
 
   eliminarRequerimiento(id: number): Observable<any> {
-    this.obtenerHeader();
-    return this.http.delete(`${this.apiUrl}/${id}`, this.httpOptions);
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 }

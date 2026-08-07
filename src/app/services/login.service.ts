@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environment/environment';
@@ -11,26 +11,12 @@ export class LoginService {
 
   constructor(private http: HttpClient) {}
 
-  verifyToken(token: string): Observable<any> {
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Content-Type': 'application/json',
-        Authorization: `${token}`,
-      }),
-    };
-
-    return this.http.get<any>(this.apiURL + '/verify', httpOptions);
+  verifyToken(): Observable<any> {
+    return this.http.get<any>(this.apiURL + '/verify');
   }
 
   login(email: string, password: string): Observable<any> {
     const credentials = { email, password };
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Content-Type': 'application/json',
-      }),
-    };
-
-    return this.http.post<any>(this.apiURL, credentials, httpOptions);
+    return this.http.post<any>(this.apiURL, credentials);
   }
 }
-//
