@@ -24,6 +24,7 @@ import { VerRequerimientosComponent } from './components/ver-requerimientos/ver-
 import { VerRequerimientoComponent } from './components/ver-requerimiento/ver-requerimiento.component';
 import { PanelencargadosComponent } from './panelencargados/panelencargados.component';
 import { RouterModule } from '@angular/router';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @NgModule({
   declarations: [
     AppComponent,
@@ -53,6 +54,7 @@ import { RouterModule } from '@angular/router';
     FormsModule,
     RouterModule,
     NgbModule,
+    BrowserAnimationsModule,
   ],
   providers: [MaquinasVirtualesService],
   bootstrap: [AppComponent],
