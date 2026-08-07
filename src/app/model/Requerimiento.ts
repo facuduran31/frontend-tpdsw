@@ -1,5 +1,3 @@
-import { Time } from '@angular/common';
-
 export interface Requerimiento {
   idRequerimiento: number | null;
   tipoRequerimiento: string;
@@ -16,9 +14,9 @@ export interface Requerimiento {
   mouse: boolean;
   idLaboratorio: number | null;
   descripcion: string;
-  fechaInicio: Date | null;
-  fechaFin: Date | null;
-  horaInicio: Time | null;
-  horaFin: Time | null;
+  fechaInicio: string | null;
+  fechaFin: string | null;
+  horaInicio: string | null;
+  horaFin: string | null;
   docente: string;
 }

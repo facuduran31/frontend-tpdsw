@@ -83,7 +83,53 @@ export class AddRequerimientoComponent implements OnInit {
       .then(() => this.router.navigate(['']));
   }
 
+  validar(): string | null {
+    if (!this.requerimiento.tipoRequerimiento) {
+      return 'Seleccione un tipo de requerimiento.';
+    }
+
+    if (this.requerimiento.tipoRequerimiento === 'Otro') {
+      return this.requerimiento.descripcion ? null : 'Describa su requerimiento.';
+    }
+
+    if (!this.requerimiento.tipoReserva) {
+      return 'Seleccione un tipo de reserva.';
+    }
+    if (!this.requerimiento.fechaInicio) {
+      return 'Ingrese la fecha de la reserva.';
+    }
+    if (!this.requerimiento.materia) {
+      return 'Ingrese la materia.';
+    }
+    if (!this.requerimiento.horaInicio || !this.requerimiento.horaFin) {
+      return 'Ingrese la hora de inicio y de fin.';
+    }
+    if (this.requerimiento.horaFin <= this.requerimiento.horaInicio) {
+      return 'La hora de fin debe ser posterior a la hora de inicio.';
+    }
+
+    const esAnualOCuatrimestral =
+      this.requerimiento.tipoReserva === 'Anual' ||
+      this.requerimiento.tipoReserva === 'Cuatrimestral';
+    if (esAnualOCuatrimestral) {
+      if (!this.requerimiento.fechaFin) {
+        return 'Ingrese la fecha de fin de la reserva.';
+      }
+      if (this.requerimiento.fechaFin < this.requerimiento.fechaInicio) {
+        return 'La fecha de fin debe ser posterior a la fecha de inicio.';
+      }
+    }
+
+    return null;
+  }
+
   submit() {
+    const error = this.validar();
+    if (error) {
+      this.dialogService.alert(error, 'Revise el formulario');
+      return;
+    }
+
     this.requerimientoService
       .guardarRequerimiento(this.requerimiento, this.isEdit)
       .subscribe(
