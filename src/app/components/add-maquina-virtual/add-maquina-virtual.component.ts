@@ -35,12 +35,6 @@ export class AddMaquinaVirtualComponent implements OnInit {
     });
   }
 
-  openErrorModal(): void {
-    this.dialogService
-      .alert('No se ha podido procesar la solicitud.', 'Se ha producido un error')
-      .then(() => this.router.navigate(['']));
-  }
-
   ngOnInit(): void {
     const routeSnapshot = this.route.snapshot;
     if (
@@ -79,7 +73,7 @@ export class AddMaquinaVirtualComponent implements OnInit {
           this.openMaquinaGuardadaModal(this.isEdit);
         },
         (error) => {
-          this.openErrorModal();
+          this.dialogService.errorGenerico(error);
         },
       );
   }

@@ -64,7 +64,7 @@ export class AddRequerimientoComponent implements OnInit {
           this.requerimiento = response;
         }
       },
-      (error) => this.openErrorModal(),
+      (error) => this.dialogService.errorGenerico(error),
     );
   }
 
@@ -75,12 +75,6 @@ export class AddRequerimientoComponent implements OnInit {
     this.dialogService
       .alert(mensaje, isEdit ? 'Edición completa' : 'Carga completa')
       .then(() => this.router.navigate(['/']));
-  }
-
-  openErrorModal(): void {
-    this.dialogService
-      .alert('No se ha podido procesar la solicitud.', 'Se ha producido un error')
-      .then(() => this.router.navigate(['']));
   }
 
   validar(): string | null {
@@ -134,7 +128,7 @@ export class AddRequerimientoComponent implements OnInit {
       .guardarRequerimiento(this.requerimiento, this.isEdit)
       .subscribe(
         (response) => this.openRequerimientoGuardadoModal(this.isEdit),
-        (error) => this.openErrorModal(),
+        (error) => this.dialogService.errorGenerico(error),
       );
   }
 }

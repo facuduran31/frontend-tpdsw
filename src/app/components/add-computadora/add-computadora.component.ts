@@ -44,12 +44,6 @@ export class AddComputadoraComponent implements OnInit {
     });
   }
 
-  openErrorModal(): void {
-    this.dialogService
-      .alert('No se ha podido procesar la solicitud.', 'Se ha producido un error')
-      .then(() => this.router.navigate(['']));
-  }
-
   ngOnInit(): void {
     this.computadora.laboratorio_idLaboratorio = Number(
       this.route.snapshot.params['id'],
@@ -107,7 +101,7 @@ export class AddComputadoraComponent implements OnInit {
             this.openComputadoraGuardadoModal(this.isEdit);
           },
           (error) => {
-            this.openErrorModal();
+            this.dialogService.errorGenerico(error);
             console.log(error, this.computadora);
           },
         );
