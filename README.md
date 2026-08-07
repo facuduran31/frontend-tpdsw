@@ -1,5 +1,7 @@
 # Propuesta TP DSW
 
+Documentación ampliada (evidencia de tests, seguimiento): [docs/](./docs/README.md)
+
 ## Grupo
 ### Integrantes
 * 50204 - Duran, Facundo Nicolás
