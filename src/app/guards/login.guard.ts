@@ -1,50 +1,28 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
 import { LoginService } from '../services/login.service';
 
-export const verifyTokenDocente = () => {
+function verificarRol(rolEsperado: string) {
   const router = inject(Router);
   const loginService = inject(LoginService);
-
   const token = localStorage.getItem('token') || '';
 
-  loginService.verifyToken(token).subscribe(
-    (response) => {
-      if (response.usuarioAutenticado.tipoUsuario == 'Docente') {
+  return loginService.verifyToken(token).pipe(
+    map((response) => {
+      if (response.usuarioAutenticado.tipoUsuario === rolEsperado) {
         return true;
-      } else {
-        alert('No tiene permisos para acceder a esta sección');
-        return false;
       }
-    },
-    (error) => {
+      alert('No tiene permisos para acceder a esta sección');
+      return router.parseUrl('/');
+    }),
+    catchError(() => {
       localStorage.removeItem('token');
-      router.navigate(['/login']);
-      return false;
-    },
+      return of(router.parseUrl('/login'));
+    }),
   );
-};
+}
 
-export const verifyTokenEncargado = () => {
-  const router = inject(Router);
-  const loginService = inject(LoginService);
+export const verifyTokenDocente = () => verificarRol('Docente');
 
-  const token = localStorage.getItem('token') || '';
-
-  loginService.verifyToken(token).subscribe(
-    (response) => {
-      if (response.usuarioAutenticado.tipoUsuario == 'Encargado') {
-        return true;
-      } else {
-        router.navigate(['/']);
-        alert('No tiene permisos para acceder a esta sección');
-        return false;
-      }
-    },
-    (error) => {
-      localStorage.removeItem('token');
-      router.navigate(['/login']);
-      return false;
-    },
-  );
-};
+export const verifyTokenEncargado = () => verificarRol('Encargado');
