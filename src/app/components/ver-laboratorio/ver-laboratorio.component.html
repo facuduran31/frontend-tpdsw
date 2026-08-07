@@ -26,7 +26,7 @@
         *ngFor="let computadora of computadoras"
         class="m-3"
         [titulo]="'ID: ' + computadora.idComputadora.toString()"
-        [imagen]="'http://localhost:3000/' + computadora.imagen"
+        [imagen]="imageBaseUrl + '/' + computadora.imagen"
         [id]="computadora.idComputadora"
         [descripciones]="[
           'Almacenamiento: ' + computadora.descripcionAlmacenamiento,

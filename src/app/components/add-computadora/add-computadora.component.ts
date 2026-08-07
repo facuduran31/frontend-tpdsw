@@ -5,6 +5,7 @@ import { Computadora } from 'src/app/model/Computadora';
 import { ComputadorasService } from 'src/app/services/computadoras.service';
 import { ModalContentComponent } from '../modal-content/modal-content.component';
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environment/environment';
 
 @Component({
   selector: 'app-add-computadora',
@@ -99,7 +100,7 @@ export class AddComputadoraComponent implements OnInit {
           this.computadora = computadora;
           // Si hay una imagen cargada, mostrarla
           if (this.computadora.imagen) {
-            this.imgURL = 'http://localhost:3000/' + this.computadora.imagen;
+            this.imgURL = environment.url + '/' + this.computadora.imagen;
           }
         }
       },
@@ -140,7 +141,7 @@ export class AddComputadoraComponent implements OnInit {
   onSubmit(): void {
     const formData = new FormData();
     formData.append('file', this.images);
-    this.http.post('http://localhost:3000/file', formData).subscribe(
+    this.http.post(environment.url + '/file', formData).subscribe(
       (response: any) => {
         this.computadora.imagen = response;
         console.log(this.computadora);
