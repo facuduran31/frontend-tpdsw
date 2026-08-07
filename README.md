@@ -33,10 +33,15 @@ Regularidad:
 |CUU/Epic|1. Registrar requerimiento.<br>2. Atender requerimiento.|
 
 
-### Alcance Adicional Voluntario
+### Alcance Adicional para Aprobación
 
-Adicionales para Aprobación
 |Requerimiento|Detalle|
 |:-|:-|
-|CUU/Epic|1. Cancelar reserva.|
+|CRUD completo|CRUD de todas las clases de negocio: Usuario, Laboratorio, Computadora, Máquina Virtual, Requerimiento.|
+|CUU/Epic|3. Cancelar reserva.|
+
+### Alcance Adicional Voluntario
+
+|Requerimiento|Detalle|
+|:-|:-|
 |Otros|1. Notificación de estado final de reserva vía mail.|
