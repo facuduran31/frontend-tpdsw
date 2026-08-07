@@ -10,6 +10,7 @@ import { DocentesService } from 'src/app/services/docentes.service';
 })
 export class VerRequerimientosComponent implements OnInit {
   requerimientos: Requerimiento[] = [];
+  columnas = ['id', 'estado', 'docente', 'tipo', 'acciones'];
 
   constructor(
     private requerimientosService: RequerimientosService,

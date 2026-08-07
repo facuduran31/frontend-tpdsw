@@ -12,6 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 export class MisRequerimientosComponent implements OnInit {
   estadoRequerimientos: string = '';
   requerimientos: Requerimiento[] = [];
+  columnas = ['id', 'estado', 'comentario', 'acciones'];
 
   constructor(
     private requerimientosService: RequerimientosService,

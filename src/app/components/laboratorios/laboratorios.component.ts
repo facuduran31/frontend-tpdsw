@@ -17,6 +17,7 @@ export class LaboratoriosComponent implements OnInit {
   ) {}
 
   laboratorios: Laboratorio[] = [];
+  columnas = ['id', 'nombre', 'acciones'];
 
   ngOnInit(): void {
     this.obtenerLaboratorios();

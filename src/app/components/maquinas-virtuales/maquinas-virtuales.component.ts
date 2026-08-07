@@ -11,6 +11,7 @@ import { DialogService } from 'src/app/services/dialog.service';
 })
 export class MaquinasVirtualesComponent implements OnInit {
   maquinasVirtuales: MaquinaVirtual[] = [];
+  columnas = ['id', 'sistemaOperativo', 'materias', 'programas', 'acciones'];
 
   constructor(
     private maquinasService: MaquinasVirtualesService,
