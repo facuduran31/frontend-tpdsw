@@ -45,12 +45,6 @@ export class LoginComponent {
       .then(() => this.router.navigate(['']));
   }
 
-  sesionExpirada(): void {
-    this.dialogService
-      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
-      .then(() => this.router.navigate(['']));
-  }
-
   validarSesionActiva() {
     const token = localStorage.getItem('token');
     if (token != null) {

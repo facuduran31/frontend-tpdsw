@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Laboratorio } from 'src/app/model/Laboratorio';
 import { DialogService } from 'src/app/services/dialog.service';
 import { LaboratorioService } from 'src/app/services/laboratorios.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-laboratorios',
@@ -11,7 +10,6 @@ import { Router } from '@angular/router';
 })
 export class LaboratoriosComponent implements OnInit {
   constructor(
-    private router: Router,
     private dialogService: DialogService,
     private laboratoriosService: LaboratorioService,
   ) {}
@@ -21,12 +19,6 @@ export class LaboratoriosComponent implements OnInit {
 
   ngOnInit(): void {
     this.obtenerLaboratorios();
-  }
-
-  sesionExpirada(): void {
-    this.dialogService
-      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
-      .then(() => this.router.navigate(['']));
   }
 
   async openModal(laboratorio: Laboratorio) {
@@ -54,20 +46,12 @@ export class LaboratoriosComponent implements OnInit {
   obtenerLaboratorios(): void {
     this.laboratoriosService.getLaboratorios().subscribe(
       (laboratorios) => {
-        if (laboratorios === null) {
-          this.sesionExpirada();
-          this.router.navigate(['']);
-        } else {
+        if (laboratorios != null) {
           this.laboratorios = laboratorios;
         }
       },
       (error) => {
-        if (error.status === 401) {
-          this.sesionExpirada();
-          this.router.navigate(['']);
-        } else {
-          console.log('Error al obtener los laboratorios:', error);
-        }
+        console.log('Error al obtener los laboratorios:', error);
       },
     );
   }

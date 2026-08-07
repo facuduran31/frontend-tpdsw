@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MaquinaVirtual } from '../../model/MaquinaVirtual';
 import { MaquinasVirtualesService } from '../../services/maquinas-virtuales.service';
-import { Router } from '@angular/router';
 import { DialogService } from 'src/app/services/dialog.service';
 
 @Component({
@@ -15,18 +14,11 @@ export class MaquinasVirtualesComponent implements OnInit {
 
   constructor(
     private maquinasService: MaquinasVirtualesService,
-    private router: Router,
     private dialogService: DialogService,
   ) {}
 
   ngOnInit(): void {
     this.obtenerMaquinasVirtuales();
-  }
-
-  sesionExpirada(): void {
-    this.dialogService
-      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
-      .then(() => this.router.navigate(['']));
   }
 
   async openModal(maquinaVirtual: MaquinaVirtual) {
@@ -54,20 +46,12 @@ export class MaquinasVirtualesComponent implements OnInit {
   obtenerMaquinasVirtuales(): void {
     this.maquinasService.getMaquinasVirtuales().subscribe(
       (maquinas) => {
-        if (maquinas === null) {
-          this.sesionExpirada();
-          this.router.navigate(['']);
-        } else {
+        if (maquinas != null) {
           this.maquinasVirtuales = maquinas;
         }
       },
       (error) => {
-        if (error.status === 401) {
-          this.sesionExpirada();
-          this.router.navigate(['']);
-        } else {
-          console.log('Error al obtener las máquinas virtuales:', error);
-        }
+        console.log('Error al obtener las máquinas virtuales:', error);
       },
     );
   }
