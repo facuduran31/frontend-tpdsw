@@ -13,36 +13,37 @@
   <form>
     <fieldset>
       <legend>{{ isEdit ? "Editar" : "Cargar" }} una computadora</legend>
-      <div class="form-group">
-        <label for="procesador" class="form-label mt-4">Procesador:</label>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Procesador</mat-label>
         <input
-          type="text"
-          class="form-control"
+          matInput
           id="procesador"
           name="procesador"
           placeholder="Intel i5 11th"
           [(ngModel)]="computadora.procesador"
         />
-        <label for="RAM" class="form-label mt-4">Descripcion RAM:</label>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Descripcion RAM</mat-label>
         <input
-          type="text"
-          class="form-control"
+          matInput
           id="RAM"
           name="RAM"
           placeholder="8gb RAM"
           [(ngModel)]="computadora.descripcionRam"
         />
-        <label for="Almacenamiento" class="form-label mt-4"
-          >Descripcion Almacenamiento:</label
-        >
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Descripcion Almacenamiento</mat-label>
         <input
-          type="text"
-          class="form-control"
+          matInput
           id="Almacenamiento"
           name="Almacenamiento"
           placeholder="256GB SSD"
           [(ngModel)]="computadora.descripcionAlmacenamiento"
         />
+      </mat-form-field>
+      <div class="form-group">
         <label for="imagen" class="form-label mt-4">Imagen:</label>
         <input
           type="file"
@@ -55,8 +56,10 @@
         <img [src]="imgURL" alt="Sin imagen" width="125" />
       </div>
       <button
+        mat-raised-button
+        color="primary"
         type="button"
-        class="btn btn-primary mt-4 mb-4"
+        class="mt-4 mb-4"
         (click)="onSubmit()"
       >
         Enviar

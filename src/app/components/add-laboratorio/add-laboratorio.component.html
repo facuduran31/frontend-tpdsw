@@ -13,18 +13,17 @@
   <form>
     <fieldset>
       <legend>{{ isEdit ? "Editar" : "Cargar" }} un laboratorio</legend>
-      <div class="form-group">
-        <label for="nombreLaboratorio" class="form-label mt-4">Nombre:</label>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nombre</mat-label>
         <input
-          type="text"
-          class="form-control"
+          matInput
           id="nombreLaboratorio"
           name="nombreLaboratorio"
           placeholder="Microsoft"
           [(ngModel)]="laboratorio.nombreLaboratorio"
         />
-      </div>
-      <button type="button" class="btn btn-primary mt-4" (click)="onSubmit()">
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="button" (click)="onSubmit()">
         Enviar
       </button>
     </fieldset>

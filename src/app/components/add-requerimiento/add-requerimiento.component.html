@@ -13,200 +13,151 @@
   <form>
     <fieldset>
       <legend>Crear un nuevo requerimiento</legend>
-      <div class="form-group">
-        <label for="selectTipoRequerimiento" class="form-label mt-4"
-          >Tipo de requerimiento:</label
-        >
-        <select
-          class="form-select"
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Tipo de requerimiento</mat-label>
+        <mat-select
           id="selectTipoRequerimiento"
           [(ngModel)]="requerimiento.tipoRequerimiento"
           name="tipoRequerimiento"
         >
-          <option>Reserva de laboratorio</option>
-          <option>Otro</option>
-        </select>
+          <mat-option value="Reserva de laboratorio">Reserva de laboratorio</mat-option>
+          <mat-option value="Otro">Otro</mat-option>
+        </mat-select>
+      </mat-form-field>
 
-        <!-- ========== Si se selecciona "Reserva de laboratorio" ========== -->
-        <div
-          class="form-group"
-          *ngIf="requerimiento.tipoRequerimiento === 'Reserva de laboratorio'"
-        >
-          <label for="selectTipoReserva" class="form-label mt-4"
-            >Tipo de reserva:</label
-          >
-          <select
-            class="form-select"
+      <!-- ========== Si se selecciona "Reserva de laboratorio" ========== -->
+      <div *ngIf="requerimiento.tipoRequerimiento === 'Reserva de laboratorio'">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Tipo de reserva</mat-label>
+          <mat-select
             id="selectTipoReserva"
             [(ngModel)]="requerimiento.tipoReserva"
             name="tipoReserva"
           >
-            <option>Cuatrimestral</option>
-            <option>Anual</option>
-            <option>Excepcional</option>
-          </select>
-          <div class="form-group">
-            <label for="selectFechaInicio" class="form-label mt-4"
-              >Fecha
-              {{
-                requerimiento.tipoReserva == "Anual" ||
-                requerimiento.tipoReserva == "Cuatrimestral"
-                  ? "de inicio"
-                  : ""
-              }}
-              de la reserva:</label
-            >
-            <input
-              type="date"
-              id="selectFechaInicio"
-              class="form-control"
-              name="selectFechaInicio"
-              [(ngModel)]="requerimiento.fechaInicio"
-            />
-          </div>
-          <!-- ========== Si la reserva es anual o cuatrimestral ========== -->
-          <div
-            class="form-group"
-            *ngIf="
-              requerimiento.tipoReserva == 'Anual' ||
-              requerimiento.tipoReserva == 'Cuatrimestral'
-            "
+            <mat-option value="Cuatrimestral">Cuatrimestral</mat-option>
+            <mat-option value="Anual">Anual</mat-option>
+            <mat-option value="Excepcional">Excepcional</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label
+            >Fecha
+            {{
+              requerimiento.tipoReserva == "Anual" ||
+              requerimiento.tipoReserva == "Cuatrimestral"
+                ? "de inicio"
+                : ""
+            }}
+            de la reserva</mat-label
           >
-            <label for="selectFechaFin" class="form-label mt-4"
-              >Fecha de fin de la reserva:</label
-            >
-            <input
-              type="date"
-              id="selectFechaFin"
-              class="form-control"
-              name="selectFechaFin"
-              [(ngModel)]="requerimiento.fechaFin"
-            />
-          </div>
-          <!-- ========== End Section ========== -->
-          <div class="form-group">
-            <label for="sistemaOperativo" class="form-label mt-4"
-              >Materia</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              id="materia"
-              name="materia"
-              [(ngModel)]="requerimiento.materia"
-            />
-          </div>
-          <div class="form-group">
-            <label for="horaInicio">Hora de inicio:</label>
-            <input
-              type="time"
-              class="form-control"
-              id="horaInicio"
-              name="horaInicio"
-              [(ngModel)]="requerimiento.horaInicio"
-            />
-          </div>
-          <div class="form-group">
-            <label for="horaFin">Hora de fin:</label>
-            <input
-              type="time"
-              class="form-control"
-              id="horaFin"
-              name="horaFin"
-              [(ngModel)]="requerimiento.horaFin"
-            />
-          </div>
-          <div class="form-group">
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="hdmi"
-                name="hdmi"
-                [(ngModel)]="requerimiento.hdmi"
-              />
-              <label class="form-check-label" for="hdmi"> HDMI </label>
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="vga"
-                name="vga"
-                [(ngModel)]="requerimiento.vga"
-              />
-              <label class="form-check-label" for="vga"> VGA </label>
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="proyector"
-                name="proyector"
-                [(ngModel)]="requerimiento.proyector"
-              />
-              <label class="form-check-label" for="proyector">
-                Proyector
-              </label>
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="zapatilla"
-                name="zapatilla"
-                [(ngModel)]="requerimiento.zapatilla"
-              />
-              <label class="form-check-label" for="zapatilla">
-                Zapatilla
-              </label>
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="mouse"
-                name="mouse"
-                [(ngModel)]="requerimiento.mouse"
-              />
-              <label class="form-check-label" for="mouse"> Mouse </label>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="requerimiento" class="form-label mt-4"
-              >Requerimientos adicionales:</label
-            >
-            <textarea
-              class="form-control"
-              id="requerimiento"
-              name="requerimiento"
-              rows="3"
-              placeholder="Solicitudes adicionales (software específico, laboratorio de preferencia, etc)"
-              [(ngModel)]="requerimiento.descripcion"
-            ></textarea>
-          </div>
-        </div>
-        <!-- ========== End Section ========== -->
-        <!-- ========== Si se selecciona "Otro" ========== -->
-        <div
-          class="form-group"
-          *ngIf="requerimiento.tipoRequerimiento === 'Otro'"
+          <input
+            matInput
+            type="date"
+            id="selectFechaInicio"
+            name="selectFechaInicio"
+            [(ngModel)]="requerimiento.fechaInicio"
+          />
+        </mat-form-field>
+
+        <!-- ========== Si la reserva es anual o cuatrimestral ========== -->
+        <mat-form-field
+          appearance="outline"
+          class="w-100"
+          *ngIf="
+            requerimiento.tipoReserva == 'Anual' ||
+            requerimiento.tipoReserva == 'Cuatrimestral'
+          "
         >
-          <label for="requerimiento" class="form-label mt-4"
-            >Requerimiento:</label
-          >
+          <mat-label>Fecha de fin de la reserva</mat-label>
+          <input
+            matInput
+            type="date"
+            id="selectFechaFin"
+            name="selectFechaFin"
+            [(ngModel)]="requerimiento.fechaFin"
+          />
+        </mat-form-field>
+        <!-- ========== End Section ========== -->
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Materia</mat-label>
+          <input matInput id="materia" name="materia" [(ngModel)]="requerimiento.materia" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Hora de inicio</mat-label>
+          <input
+            matInput
+            type="time"
+            id="horaInicio"
+            name="horaInicio"
+            [(ngModel)]="requerimiento.horaInicio"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Hora de fin</mat-label>
+          <input
+            matInput
+            type="time"
+            id="horaFin"
+            name="horaFin"
+            [(ngModel)]="requerimiento.horaFin"
+          />
+        </mat-form-field>
+
+        <div class="form-group mb-3">
+          <mat-checkbox id="hdmi" name="hdmi" [(ngModel)]="requerimiento.hdmi">
+            HDMI
+          </mat-checkbox>
+          <mat-checkbox id="vga" name="vga" [(ngModel)]="requerimiento.vga">
+            VGA
+          </mat-checkbox>
+          <mat-checkbox id="proyector" name="proyector" [(ngModel)]="requerimiento.proyector">
+            Proyector
+          </mat-checkbox>
+          <mat-checkbox id="zapatilla" name="zapatilla" [(ngModel)]="requerimiento.zapatilla">
+            Zapatilla
+          </mat-checkbox>
+          <mat-checkbox id="mouse" name="mouse" [(ngModel)]="requerimiento.mouse">
+            Mouse
+          </mat-checkbox>
+        </div>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Requerimientos adicionales</mat-label>
           <textarea
-            class="form-control"
+            matInput
             id="requerimiento"
             name="requerimiento"
             rows="3"
-            placeholder="Describa cual es su requerimiento para que este ticket sea atendido por un Encargado"
+            placeholder="Solicitudes adicionales (software específico, laboratorio de preferencia, etc)"
             [(ngModel)]="requerimiento.descripcion"
           ></textarea>
-        </div>
-        <!-- ========= End Section ========== -->
+        </mat-form-field>
       </div>
-      <button type="button" class="btn btn-primary mt-4" (click)="submit()">
+      <!-- ========== End Section ========== -->
+
+      <!-- ========== Si se selecciona "Otro" ========== -->
+      <mat-form-field
+        appearance="outline"
+        class="w-100"
+        *ngIf="requerimiento.tipoRequerimiento === 'Otro'"
+      >
+        <mat-label>Requerimiento</mat-label>
+        <textarea
+          matInput
+          id="requerimiento"
+          name="requerimiento"
+          rows="3"
+          placeholder="Describa cual es su requerimiento para que este ticket sea atendido por un Encargado"
+          [(ngModel)]="requerimiento.descripcion"
+        ></textarea>
+      </mat-form-field>
+      <!-- ========= End Section ========== -->
+
+      <button mat-raised-button color="primary" type="button" class="mt-4" (click)="submit()">
         Enviar
       </button>
     </fieldset>

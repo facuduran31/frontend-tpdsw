@@ -15,42 +15,39 @@
       <legend>
         {{ isEdit ? "Editar" : "Cargar" }} una nueva máquina virtual
       </legend>
-      <div class="form-group">
-        <label for="sistemaOperativo" class="form-label mt-4"
-          >Sistema Operativo</label
-        >
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Sistema Operativo</mat-label>
         <input
-          type="text"
-          class="form-control"
+          matInput
           id="sistemaOperativo"
           name="sistemaOperativo"
           placeholder="Windows 7"
           [(ngModel)]="maquinaVirtual.sistemaOperativo"
         />
-      </div>
-      <div class="form-group">
-        <label for="materias" class="form-label mt-4">Materias</label>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Materias</mat-label>
         <textarea
-          class="form-control"
+          matInput
           id="materias"
           name="materias"
           rows="3"
           placeholder="Sintaxis, Paradigmas, Algoritmos"
           [(ngModel)]="maquinaVirtual.materias"
         ></textarea>
-      </div>
-      <div class="form-group">
-        <label for="programas" class="form-label mt-4">Programas</label>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Programas</mat-label>
         <textarea
-          class="form-control"
+          matInput
           id="programas"
           name="programas"
           rows="3"
           placeholder="MySql Workbench, Visual Studio Code, Smalltalk"
           [(ngModel)]="maquinaVirtual.programas"
         ></textarea>
-      </div>
-      <button type="button" class="btn btn-primary mt-4" (click)="onSubmit()">
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="button" (click)="onSubmit()">
         Enviar
       </button>
     </fieldset>
