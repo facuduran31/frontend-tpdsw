@@ -42,7 +42,7 @@
           class="list-group-item"
           *ngIf="requerimiento.tipoRequerimiento == 'Reserva de laboratorio'"
         >
-          Zapatilla: {{ requerimiento.mouse ? "Sí" : "No" }}
+          Zapatilla: {{ requerimiento.zapatilla ? "Sí" : "No" }}
         </li>
         <li
           class="list-group-item"
@@ -115,14 +115,14 @@
         class="form-group"
         *ngIf="requerimiento.tipoRequerimiento == 'Reserva de laboratorio'"
       >
-        <label for="selectEstado" class="form-label mt-2"
+        <label for="selectLaboratorio" class="form-label mt-2"
           >Asignar un laboratorio:</label
         >
         <select
           class="form-select"
-          id="selectEstado"
+          id="selectLaboratorio"
           [(ngModel)]="requerimiento.idLaboratorio"
-          name="selectEstado"
+          name="selectLaboratorio"
         >
           <option *ngFor="let lab of laboratorios" [value]="lab.idLaboratorio">
             {{ lab.nombreLaboratorio }}
