@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>{{ data.titulo }}</h2>
+<mat-dialog-content>{{ data.mensaje }}</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button
+    *ngIf="data.confirmar"
+    mat-raised-button
+    color="warn"
+    [mat-dialog-close]="true"
+  >
+    {{ data.textoBoton || 'Eliminar' }}
+  </button>
+  <button mat-button [mat-dialog-close]="false">Cerrar</button>
+</mat-dialog-actions>
