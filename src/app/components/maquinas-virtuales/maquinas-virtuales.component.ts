@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MaquinaVirtual } from '../../model/MaquinaVirtual';
 import { MaquinasVirtualesService } from '../../services/maquinas-virtuales.service';
 import { Router } from '@angular/router';
-import { ModalContentComponent } from '../modal-content/modal-content.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DialogService } from 'src/app/services/dialog.service';
 
 @Component({
   selector: 'app-maquinas-virtuales',
@@ -16,7 +15,7 @@ export class MaquinasVirtualesComponent implements OnInit {
   constructor(
     private maquinasService: MaquinasVirtualesService,
     private router: Router,
-    private modalService: NgbModal,
+    private dialogService: DialogService,
   ) {}
 
   ngOnInit(): void {
@@ -24,33 +23,18 @@ export class MaquinasVirtualesComponent implements OnInit {
   }
 
   sesionExpirada(): void {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Sesión expirada';
-    modalRef.componentInstance.message =
-      'Su sesión ha expirado, por favor inicie sesión nuevamente.';
-    modalRef.componentInstance.type = 'alert';
-    modalRef.componentInstance.buttonText = 'Aceptar';
-    modalRef.componentInstance.buttonClass = 'btn-primary';
-    modalRef.result.then((result) => {
-      if (result === 'Aceptar') {
-        this.router.navigate(['']);
-      }
-    });
+    this.dialogService
+      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
+      .then(() => this.router.navigate(['']));
   }
 
-  openModal(maquinaVirtual: MaquinaVirtual) {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Confirme la acción antes de continuar.';
-    modalRef.componentInstance.message =
-      '¿Seguro que desea eliminar la máquina virtual?';
-    modalRef.componentInstance.type = 'confirm';
-    modalRef.componentInstance.buttonText = 'Eliminar';
-    modalRef.componentInstance.buttonClass = 'btn-danger';
-    modalRef.result.then((result) => {
-      if (result === 'Eliminar') {
-        this.borrarMaquinaVirtual(maquinaVirtual);
-      }
-    });
+  async openModal(maquinaVirtual: MaquinaVirtual) {
+    const confirmado = await this.dialogService.confirm(
+      '¿Seguro que desea eliminar la máquina virtual?',
+    );
+    if (confirmado) {
+      this.borrarMaquinaVirtual(maquinaVirtual);
+    }
   }
 
   borrarMaquinaVirtual(maquinaVirtual: MaquinaVirtual): void {

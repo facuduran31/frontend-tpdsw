@@ -10,8 +10,6 @@ import { AddMaquinaVirtualComponent } from './components/add-maquina-virtual/add
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
 import { LaboratoriosComponent } from './components/laboratorios/laboratorios.component';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { ModalContentComponent } from './components/modal-content/modal-content.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PaneldocentesComponent } from './components/paneldocentes/paneldocentes.component';
 import { AddRequerimientoComponent } from './components/add-requerimiento/add-requerimiento.component';
@@ -35,7 +33,6 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     MaquinasVirtualesComponent,
     AddMaquinaVirtualComponent,
     LoginComponent,
-    ModalContentComponent,
     FooterComponent,
     PaneldocentesComponent,
     LaboratoriosComponent,
@@ -56,7 +53,6 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     HttpClientModule,
     FormsModule,
     RouterModule,
-    NgbModule,
     BrowserAnimationsModule,
     MatDialogModule,
     MatButtonModule,

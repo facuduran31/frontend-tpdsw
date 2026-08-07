@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalContentComponent } from '../modal-content/modal-content.component';
+import { DialogService } from 'src/app/services/dialog.service';
 
 @Component({
   selector: 'app-login',
@@ -13,7 +12,7 @@ export class LoginComponent {
   constructor(
     private loginService: LoginService,
     private router: Router,
-    private modalService: NgbModal,
+    private dialogService: DialogService,
   ) {
     this.validarSesionActiva();
   }
@@ -38,30 +37,18 @@ export class LoginComponent {
   }
 
   openModal() {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Error al iniciar sesión';
-    modalRef.componentInstance.message =
-      'El email o la contraseña son incorrectos, por favor verifique los datos ingresados.';
-    modalRef.result.then((result) => {
-      if (result === 'cerrar') {
-        this.router.navigate(['']);
-      }
-    });
+    this.dialogService
+      .alert(
+        'El email o la contraseña son incorrectos, por favor verifique los datos ingresados.',
+        'Error al iniciar sesión',
+      )
+      .then(() => this.router.navigate(['']));
   }
 
   sesionExpirada(): void {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Sesión expirada';
-    modalRef.componentInstance.message =
-      'Su sesión ha expirado, por favor inicie sesión nuevamente.';
-    modalRef.componentInstance.type = 'alert';
-    modalRef.componentInstance.buttonText = 'Aceptar';
-    modalRef.componentInstance.buttonClass = 'btn-primary';
-    modalRef.result.then((result) => {
-      if (result === 'Aceptar') {
-        this.router.navigate(['']);
-      }
-    });
+    this.dialogService
+      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
+      .then(() => this.router.navigate(['']));
   }
 
   validarSesionActiva() {

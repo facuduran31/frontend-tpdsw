@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Requerimiento } from '../../model/Requerimiento';
 import { RequerimientosService } from 'src/app/services/requerimientos.service';
-import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
-import { ModalContentComponent } from '../modal-content/modal-content.component';
+import { DialogService } from 'src/app/services/dialog.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -38,7 +37,7 @@ export class AddRequerimientoComponent implements OnInit {
 
   constructor(
     private requerimientoService: RequerimientosService,
-    private modalService: NgbModal,
+    private dialogService: DialogService,
     private router: Router,
     private route: ActivatedRoute,
   ) {}
@@ -70,39 +69,18 @@ export class AddRequerimientoComponent implements OnInit {
   }
 
   openRequerimientoGuardadoModal(isEdit: boolean): void {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    if (isEdit) {
-      modalRef.componentInstance.name = 'Edición completa';
-      modalRef.componentInstance.message =
-        'Se ha editado con éxito el requerimiento';
-    } else {
-      modalRef.componentInstance.name = 'Carga completa';
-      modalRef.componentInstance.message =
-        'Se ha creado con éxito el requerimiento';
-    }
-    modalRef.componentInstance.type = 'alert';
-    modalRef.componentInstance.buttonText = 'Aceptar';
-    modalRef.componentInstance.buttonClass = 'btn-primary';
-    modalRef.result.then((result) => {
-      if (result === 'cerrar') {
-        this.router.navigate(['/']);
-      }
-    });
+    const mensaje = isEdit
+      ? 'Se ha editado con éxito el requerimiento'
+      : 'Se ha creado con éxito el requerimiento';
+    this.dialogService
+      .alert(mensaje, isEdit ? 'Edición completa' : 'Carga completa')
+      .then(() => this.router.navigate(['/']));
   }
 
   openErrorModal(): void {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Se ha producido un error';
-    modalRef.componentInstance.message =
-      'No se ha podido procesar la solicitud.';
-    modalRef.componentInstance.type = 'alert';
-    modalRef.componentInstance.buttonText = 'Aceptar';
-    modalRef.componentInstance.buttonClass = 'btn-primary';
-    modalRef.result.then((result) => {
-      if (result === 'Aceptar') {
-        this.router.navigate(['']);
-      }
-    });
+    this.dialogService
+      .alert('No se ha podido procesar la solicitud.', 'Se ha producido un error')
+      .then(() => this.router.navigate(['']));
   }
 
   submit() {

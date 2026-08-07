@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Laboratorio } from 'src/app/model/Laboratorio';
-import { ModalContentComponent } from '../modal-content/modal-content.component';
+import { DialogService } from 'src/app/services/dialog.service';
 import { LaboratorioService } from 'src/app/services/laboratorios.service';
 import { Router } from '@angular/router';
 
@@ -13,7 +12,7 @@ import { Router } from '@angular/router';
 export class LaboratoriosComponent implements OnInit {
   constructor(
     private router: Router,
-    private modalService: NgbModal,
+    private dialogService: DialogService,
     private laboratoriosService: LaboratorioService,
   ) {}
 
@@ -24,33 +23,18 @@ export class LaboratoriosComponent implements OnInit {
   }
 
   sesionExpirada(): void {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Sesión expirada';
-    modalRef.componentInstance.message =
-      'Su sesión ha expirado, por favor inicie sesión nuevamente.';
-    modalRef.componentInstance.type = 'alert';
-    modalRef.componentInstance.buttonText = 'Aceptar';
-    modalRef.componentInstance.buttonClass = 'btn-primary';
-    modalRef.result.then((result) => {
-      if (result === 'Aceptar') {
-        this.router.navigate(['']);
-      }
-    });
+    this.dialogService
+      .alert('Su sesión ha expirado, por favor inicie sesión nuevamente.', 'Sesión expirada')
+      .then(() => this.router.navigate(['']));
   }
 
-  openModal(laboratorio: Laboratorio) {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Confirme la acción antes de continuar.';
-    modalRef.componentInstance.message =
-      '¿Seguro que desea eliminar la máquina virtual?';
-    modalRef.componentInstance.type = 'confirm';
-    modalRef.componentInstance.buttonText = 'Eliminar';
-    modalRef.componentInstance.buttonClass = 'btn-danger';
-    modalRef.result.then((result) => {
-      if (result === 'Eliminar') {
-        this.borrarLaboratorio(laboratorio);
-      }
-    });
+  async openModal(laboratorio: Laboratorio) {
+    const confirmado = await this.dialogService.confirm(
+      '¿Seguro que desea eliminar el laboratorio?',
+    );
+    if (confirmado) {
+      this.borrarLaboratorio(laboratorio);
+    }
   }
 
   borrarLaboratorio(laboratorio: Laboratorio): void {

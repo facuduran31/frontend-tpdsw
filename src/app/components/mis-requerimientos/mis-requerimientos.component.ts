@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Requerimiento } from 'src/app/model/Requerimiento';
 import { RequerimientosService } from 'src/app/services/requerimientos.service';
-import { ModalContentComponent } from '../modal-content/modal-content.component';
+import { DialogService } from 'src/app/services/dialog.service';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -16,7 +15,7 @@ export class MisRequerimientosComponent implements OnInit {
 
   constructor(
     private requerimientosService: RequerimientosService,
-    private modalService: NgbModal,
+    private dialogService: DialogService,
     private route: ActivatedRoute,
   ) {}
 
@@ -48,29 +47,21 @@ export class MisRequerimientosComponent implements OnInit {
     }
   }
 
-  openModal(requerimiento: Requerimiento) {
-    const modalRef = this.modalService.open(ModalContentComponent);
-    modalRef.componentInstance.name = 'Confirme la acción antes de continuar.';
-    modalRef.componentInstance.message =
-      '¿Seguro que desea eliminar el requerimiento?';
-    modalRef.componentInstance.type = 'confirm';
-    modalRef.componentInstance.buttonText = 'Eliminar';
-    modalRef.componentInstance.buttonClass = 'btn-danger';
-    modalRef.result.then((result) => {
-      if (result === 'Eliminar') {
-        if (requerimiento.idRequerimiento) {
-          this.requerimientosService
-            .eliminarRequerimiento(requerimiento.idRequerimiento)
-            .subscribe(
-              (res) => {
-                this.ngOnInit();
-              },
-              (err) => {
-                console.log(err);
-              },
-            );
-        }
-      }
-    });
+  async openModal(requerimiento: Requerimiento) {
+    const confirmado = await this.dialogService.confirm(
+      '¿Seguro que desea eliminar el requerimiento?',
+    );
+    if (confirmado && requerimiento.idRequerimiento) {
+      this.requerimientosService
+        .eliminarRequerimiento(requerimiento.idRequerimiento)
+        .subscribe(
+          (res) => {
+            this.ngOnInit();
+          },
+          (err) => {
+            console.log(err);
+          },
+        );
+    }
   }
 }
