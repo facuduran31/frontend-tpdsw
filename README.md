@@ -1,49 +1,33 @@
-# Propuesta TP DSW
+# Sala de Encargados: frontend
 
-Documentación ampliada (evidencia de tests, seguimiento): [docs/](./docs/README.md)
+SPA en Angular 15 del TP de Desarrollo de Software (UTN FRRo). Consume la API REST del repo
+[backend-tpdsw](https://github.com/facuduran31/backend-tpdsw).
 
-## Grupo
-### Integrantes
-* 50204 - Duran, Facundo Nicolás
-* 49853 - Gianotto, Leandro (abandonó)
-* 49438 - Simbel, Santino (abandonó)
+- **Propuesta, alcance e instalación completa (con Docker)**: [README del backend](https://github.com/facuduran31/backend-tpdsw#readme)
+- **App publicada**: <https://tpdsw.duransystems.com>
+- **Documentación del front**: [docs/](docs/README.md)
 
-### Repositorios
-* [frontend app](https://github.com/facuduran31/frontend-tpdsw.git)
-* [backend app](https://github.com/facuduran31/backend-tpdsw.git)
+## Desarrollo
 
-## Tema
-### Descripción
-Se desarrollará un sistema de información utilizada por docentes para reservar un laboratorio un día específico o por cuatrimestre, además de materiales adicionales como notebooks, proyectores, etc. Por otro lado, los encargados de laboratorios gestionan las solicitudes de reservas, y las características de los laboratorios con sus respectivas computadoras y máquinas virtuales.
+Requisitos:
+- Node 18: es la versión que Angular 15 soporta oficialmente. Con versiones más nuevas también compila.
+- La API corriendo en `http://localhost:3180` (ver el README del backend).
 
-### Modelo
+```bash
+npm install
+npm start          # ng serve en http://localhost:4280
+```
 
-<img width="891" height="967" alt="DER drawio" src="https://github.com/user-attachments/assets/27cece2f-6046-4f97-87c8-f136eecf1385" />
+| Script | Qué hace |
+|---|---|
+| `npm start` | Servidor de desarrollo en el puerto 4280 |
+| `npm run build` | Build de producción en `dist/frontend` (usa `environment.prod.ts`: la API en `/api`, relativa) |
+| `npm test` | Tests unitarios con Karma y Jasmine (`npm test -- --watch=false --browsers=ChromeHeadless` para una sola corrida) |
+| `npm run e2e` | Tests end to end con Playwright. Necesita la API en 3180 y la primera vez `npx playwright install chromium` |
 
+## Usuarios de demo
 
-
-## Alcance Funcional 
-
-### Alcance Mínimo
-
-Regularidad:
-|Requerimiento|Detalle|
-|:-|:-|
-|CRUD simple|1. CRUD Usuario<br>2. CRUD Laboratorio<br>3. CRUD Máquina Virtual<br>|
-|CRUD dependiente|1. CRUD Computadora {depende de} CRUD Laboratorio|
-|Listado<br>+<br>detalle| 1. Listado de requerimientos de un docente por estado. => detalle CRUD Requerimientos.<br>|
-|CUU/Epic|1. Registrar requerimiento.<br>2. Atender requerimiento.|
-
-
-### Alcance Adicional para Aprobación
-
-|Requerimiento|Detalle|
-|:-|:-|
-|CRUD completo|CRUD de todas las clases de negocio: Usuario, Laboratorio, Computadora, Máquina Virtual, Requerimiento.|
-|CUU/Epic|3. Cancelar reserva.|
-
-### Alcance Adicional Voluntario
-
-|Requerimiento|Detalle|
-|:-|:-|
-|Otros|1. Notificación de estado final de reserva vía mail.|
+| Rol | Email | Contraseña |
+|---|---|---|
+| Encargado | `encargado@demo.com` | `123456` |
+| Docente | `docente@demo.com` | `123456` |
