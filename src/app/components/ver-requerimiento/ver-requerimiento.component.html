@@ -40,8 +40,8 @@
           <li class="list-group-item">Tipo de reserva: {{ requerimiento.tipoReserva }}</li>
           <li class="list-group-item">Fecha de Inicio: {{ requerimiento.fechaInicio }}</li>
           <li class="list-group-item">Fecha de Fin: {{ requerimiento.fechaFin }}</li>
-          <li class="list-group-item">Hora de inicio: {{ requerimiento.horaInicio }}</li>
-          <li class="list-group-item">Hora de fin: {{ requerimiento.horaFin }}</li>
+          <li class="list-group-item">Hora de inicio: {{ requerimiento.horaInicio | slice: 0 : 5 }}</li>
+          <li class="list-group-item">Hora de fin: {{ requerimiento.horaFin | slice: 0 : 5 }}</li>
           <li class="list-group-item">HDMI: {{ requerimiento.hdmi ? "Sí" : "No" }}</li>
           <li class="list-group-item">VGA: {{ requerimiento.vga ? "Sí" : "No" }}</li>
           <li class="list-group-item">Mouse: {{ requerimiento.mouse ? "Sí" : "No" }}</li>
