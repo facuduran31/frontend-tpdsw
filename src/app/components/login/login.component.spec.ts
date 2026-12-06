@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { LoginService } from 'src/app/services/login.service';
+import { Usuario } from 'src/app/model/Usuario';
 import { DialogService } from 'src/app/services/dialog.service';
 
 describe('LoginComponent', () => {
@@ -14,7 +16,7 @@ describe('LoginComponent', () => {
   let dialogServiceSpy: jasmine.SpyObj<DialogService>;
 
   beforeEach(async () => {
-    localStorage.removeItem('token');
+    localStorage.clear();
 
     loginServiceSpy = jasmine.createSpyObj('LoginService', ['login', 'verifyToken']);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
@@ -23,6 +25,7 @@ describe('LoginComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [LoginComponent],
+      imports: [FormsModule],
       providers: [
         { provide: LoginService, useValue: loginServiceSpy },
         { provide: Router, useValue: routerSpy },
@@ -40,10 +43,13 @@ describe('LoginComponent', () => {
 
   it('guarda el token y redirige segun el rol si el login es correcto', () => {
     loginServiceSpy.verifyToken.and.returnValue(
-      of({ isTokenExpirado: false, usuarioAutenticado: { tipoUsuario: 'Docente' } }),
+      of(new Usuario('20001', 'Ana', 'Perez', 'docente@demo.com', 'Docente')),
     );
     loginServiceSpy.login.and.returnValue(
-      of({ token: 'un-token', usuarioAutenticado: { legajo: '12345' } }),
+      of({
+        token: 'un-token',
+        usuarioAutenticado: new Usuario('20001', 'Ana', 'Perez', 'docente@demo.com', 'Docente'),
+      }),
     );
 
     component.email = 'adrianmeca@gmail.com';
