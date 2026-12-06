@@ -1,2 +1,4 @@
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* Las tablas de Material se desplazan hacia el costado en pantallas chicas en lugar de desbordar la página */
+.tabla-scroll { overflow-x: auto; }

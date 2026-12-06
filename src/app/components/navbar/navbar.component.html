@@ -31,6 +31,9 @@
       <li class="nav-item" routerLinkActive="active" *ngIf="isEncargado">
         <a class="nav-link" routerLink="/requerimientos">Requerimientos</a>
       </li>
+      <li class="nav-item" routerLinkActive="active" *ngIf="isEncargado">
+        <a class="nav-link" routerLink="/docentes">Docentes</a>
+      </li>
     </ul>
     <!-- Agrega el botón de logout -->
     <button class="btn btn-danger rounded shadow me-3" (click)="logout()">

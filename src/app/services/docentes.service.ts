@@ -12,11 +12,31 @@ export class DocentesService {
 
   constructor(private http: HttpClient) {}
 
-  getDocentes(): Observable<Docente[] | null> {
+  guardarDocente(docente: Docente, isEdit: boolean): Observable<any> {
+    if (isEdit) {
+      return this.actualizarDocente(docente.legajo, docente);
+    } else {
+      return this.crearDocente(docente);
+    }
+  }
+
+  getDocentes(): Observable<Docente[]> {
     return this.http.get<Docente[]>(this.apiUrl);
   }
 
-  getDocenteByLegajo(legajo: string): Observable<Docente | null> {
+  getDocenteByLegajo(legajo: string): Observable<Docente> {
     return this.http.get<Docente>(`${this.apiUrl}/${legajo}`);
+  }
+
+  crearDocente(docente: Docente): Observable<{ id: number }> {
+    return this.http.post<{ id: number }>(this.apiUrl, docente);
+  }
+
+  actualizarDocente(legajo: string, docente: Docente): Observable<Docente> {
+    return this.http.put<Docente>(`${this.apiUrl}/${legajo}`, docente);
+  }
+
+  eliminarDocente(legajo: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${legajo}`);
   }
 }

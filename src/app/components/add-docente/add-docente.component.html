@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <div class="d-flex flex-row-reverse">
+    <button
+      type="button"
+      class="btn btn-primary rounded"
+      routerLink="/docentes"
+      aria-label="Volver"
+    >
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+  </div>
+  <form class="row">
+    <fieldset class="col-12 col-md-8 col-lg-6">
+      <legend>{{ isEdit ? "Editar" : "Cargar" }} un usuario</legend>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Legajo</mat-label>
+        <input
+          matInput
+          id="legajo"
+          name="legajo"
+          placeholder="Ej.: 20003"
+          maxlength="6"
+          [disabled]="isEdit"
+          [(ngModel)]="docente.legajo"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nombre</mat-label>
+        <input
+          matInput
+          id="nombre"
+          name="nombre"
+          placeholder="Ej.: María"
+          [(ngModel)]="docente.nombre"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Apellido</mat-label>
+        <input
+          matInput
+          id="apellido"
+          name="apellido"
+          placeholder="Ej.: Gómez"
+          [(ngModel)]="docente.apellido"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Ej.: mgomez@frro.utn.edu.ar"
+          [(ngModel)]="docente.email"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ isEdit ? "Contraseña nueva (opcional)" : "Contraseña" }}</mat-label>
+        <input
+          matInput
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          [placeholder]="isEdit ? 'Dejar vacía para no cambiarla' : 'Ej.: 123456'"
+          [(ngModel)]="docente.password"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Tipo de usuario</mat-label>
+        <mat-select id="tipoUsuario" name="tipoUsuario" [(ngModel)]="docente.tipoUsuario">
+          <mat-option value="Docente">Docente</mat-option>
+          <mat-option value="Encargado">Encargado</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="button" (click)="onSubmit()">
+        Enviar
+      </button>
+    </fieldset>
+  </form>
+</div>

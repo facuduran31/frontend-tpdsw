@@ -31,6 +31,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { DocentesComponent } from './components/docentes/docentes.component';
+import { AddDocenteComponent } from './components/add-docente/add-docente.component';
 import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 @NgModule({
   declarations: [
@@ -52,6 +54,8 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     VerRequerimientosComponent,
     VerRequerimientoComponent,
     PanelencargadosComponent,
+    DocentesComponent,
+    AddDocenteComponent,
   ],
   imports: [
     BrowserModule,

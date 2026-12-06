@@ -13,6 +13,8 @@ import { AddComputadoraComponent } from './components/add-computadora/add-comput
 import { VerRequerimientosComponent } from './components/ver-requerimientos/ver-requerimientos.component';
 import { VerRequerimientoComponent } from './components/ver-requerimiento/ver-requerimiento.component';
 import { verifyTokenDocente, verifyTokenEncargado } from './guards/login.guard';
+import { DocentesComponent } from './components/docentes/docentes.component';
+import { AddDocenteComponent } from './components/add-docente/add-docente.component';
 import { PanelencargadosComponent } from './panelencargados/panelencargados.component';
 
 const routes: Routes = [
@@ -71,6 +73,21 @@ const routes: Routes = [
   {
     path: 'laboratorios/:id/editar/:idComputadora',
     component: AddComputadoraComponent,
+    canActivate: [verifyTokenEncargado],
+  },
+  {
+    path: 'docentes/add',
+    component: AddDocenteComponent,
+    canActivate: [verifyTokenEncargado],
+  },
+  {
+    path: 'docentes/editar/:legajo',
+    component: AddDocenteComponent,
+    canActivate: [verifyTokenEncargado],
+  },
+  {
+    path: 'docentes',
+    component: DocentesComponent,
     canActivate: [verifyTokenEncargado],
   },
   {
