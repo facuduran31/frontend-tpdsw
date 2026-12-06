@@ -75,7 +75,7 @@ export class VerRequerimientoComponent implements OnInit {
           this.dialogService.alert(
             res.mailEnviado
               ? 'Estado actualizado y docente notificado por mail.'
-              : 'Estado actualizado. No se pudo enviar el mail al docente.',
+              : 'Estado actualizado. El aviso por mail al docente no se envió.',
             'Estado actualizado',
           );
         },

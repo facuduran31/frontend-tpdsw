@@ -33,7 +33,7 @@
           Comentario del encargado: {{ requerimiento.comentarioEncargado }}
         </li>
         <li class="list-group-item" *ngIf="mailEnviado !== null">
-          Aviso por mail al docente: {{ mailEnviado ? "enviado" : "no se pudo enviar" }}
+          Aviso por mail al docente: {{ mailEnviado ? "enviado" : "no enviado" }}
         </li>
         <ng-container *ngIf="esReserva()">
           <li class="list-group-item">Materia: {{ requerimiento.materia }}</li>
