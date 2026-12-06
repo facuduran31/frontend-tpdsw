@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Laboratorio } from 'src/app/model/Laboratorio';
 import { Requerimiento } from 'src/app/model/Requerimiento';
 import { LaboratorioService } from 'src/app/services/laboratorios.service';
@@ -13,85 +13,73 @@ import { DialogService } from 'src/app/services/dialog.service';
 })
 export class VerRequerimientoComponent implements OnInit {
   idRequerimiento: number = 0;
+  requerimiento: Requerimiento | null = null;
   laboratorios: Laboratorio[] = [];
-  requerimiento: Requerimiento = {
-    idRequerimiento: null,
-    tipoRequerimiento: '',
-    tipoReserva: '',
-    estado: '',
-    comentarioEncargado: '',
-    legajoEncargado: null,
-    legajoDocente: null,
-    hdmi: false,
-    vga: false,
-    mouse: false,
-    idLaboratorio: null,
-    descripcion: '',
-    materia: '',
-    fechaInicio: null,
-    fechaFin: null,
-    horaInicio: null,
-    horaFin: null,
-    proyector: false,
-    zapatilla: false,
-  };
+
+  // Datos del formulario "Atender" (se mandan a PATCH /:id/atender).
+  estadoNuevo: 'Atendido' | 'Finalizado' = 'Atendido';
+  comentario = '';
+  idLaboratorio: number | null = null;
+
+  // Resultado de la última atención: se muestra en pantalla si se avisó por mail al docente.
+  mailEnviado: boolean | null = null;
 
   constructor(
     private requerimientosService: RequerimientosService,
     private laboratoriosService: LaboratorioService,
     private route: ActivatedRoute,
     private dialogService: DialogService,
-    private router: Router,
   ) {}
 
   ngOnInit(): void {
-    const routeSnapshot = this.route.snapshot;
-    this.idRequerimiento = routeSnapshot.params['id'];
-    this.requerimientosService.getRequerimiento(this.idRequerimiento).subscribe(
-      (data) => {
-        if (data != null) {
-          this.requerimiento = data;
-          this.getLaboratorios();
-        }
-      },
-      (err) => {
-        console.error(err);
-      },
-    );
+    this.idRequerimiento = Number(this.route.snapshot.params['id']);
+    this.cargarRequerimiento();
+    this.laboratoriosService.getLaboratorios().subscribe({
+      next: (data) => (this.laboratorios = data ?? []),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
-  getLaboratorios() {
-    this.laboratoriosService.getLaboratorios().subscribe(
-      (data) => {
-        if (data != null) this.laboratorios = data;
+  cargarRequerimiento(): void {
+    this.requerimientosService.getRequerimiento(this.idRequerimiento).subscribe({
+      next: (data) => {
+        this.requerimiento = data;
+        this.estadoNuevo = data.estado === 'Atendido' ? 'Finalizado' : 'Atendido';
+        this.comentario = data.comentarioEncargado ?? '';
+        this.idLaboratorio = data.laboratorio?.idLaboratorio ?? null;
       },
-      (err) => {
-        console.error(err);
-      },
-    );
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
-  guardarRequerimiento(requerimiento: Requerimiento) {
-    if (requerimiento.idRequerimiento != null) {
-      this.requerimientosService
-        .actualizarRequerimiento(requerimiento.idRequerimiento, requerimiento)
-        .subscribe((data) => {
-          const mensaje = data.mailEnviado
-            ? 'Estado actualizado y docente notificado.'
-            : 'Estado actualizado (sin notificación).';
-          this.dialogService.alert(mensaje, 'Estado actualizado');
-        });
-    }
+  // Se puede atender mientras no esté cerrado ni cancelado.
+  puedeAtender(): boolean {
+    return this.requerimiento?.estado === 'Pendiente' || this.requerimiento?.estado === 'Atendido';
   }
 
-  openModal() {
-    this.dialogService
-      .alert(
-        'Se ha actualizado el estado de la reserva y se ha notificado al docente.',
-        'Cambios guardados',
-      )
-      .then(() => {
-        this.router.navigate(['']);
+  esReserva(): boolean {
+    return this.requerimiento?.tipoRequerimiento === 'Reserva de laboratorio';
+  }
+
+  atender(): void {
+    this.requerimientosService
+      .atenderRequerimiento(this.idRequerimiento, {
+        estado: this.estadoNuevo,
+        comentarioEncargado: this.comentario,
+        idLaboratorio: this.esReserva() ? this.idLaboratorio : null,
+      })
+      .subscribe({
+        next: (res) => {
+          this.mailEnviado = res.mailEnviado;
+          this.cargarRequerimiento();
+          this.dialogService.alert(
+            res.mailEnviado
+              ? 'Estado actualizado y docente notificado por mail.'
+              : 'Estado actualizado. No se pudo enviar el mail al docente.',
+            'Estado actualizado',
+          );
+        },
+        error: (err) => this.dialogService.errorGenerico(err),
       });
   }
 }

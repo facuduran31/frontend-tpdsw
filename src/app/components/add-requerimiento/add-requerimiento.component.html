@@ -1,18 +1,17 @@
-<div class="container mt-5">
+<div class="container mt-4">
   <div class="d-flex flex-row-reverse">
     <button
       type="button"
-      class="btn btn-primary fs-2 rounded text-align-right"
-      [routerLink]="isEdit ? '../../' + requerimiento.estado : '../'"
-      aria-label="Close"
-      id="btnClose"
+      class="btn btn-primary rounded"
+      [routerLink]="isEdit ? '/misrequerimientos' : '/paneldocente'"
+      aria-label="Volver"
     >
       <i class="fa-solid fa-arrow-left"></i>
     </button>
   </div>
-  <form>
-    <fieldset>
-      <legend>Crear un nuevo requerimiento</legend>
+  <form class="row">
+    <fieldset class="col-12 col-md-10 col-lg-8">
+      <legend>{{ isEdit ? "Editar requerimiento" : "Crear un nuevo requerimiento" }}</legend>
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>Tipo de requerimiento</mat-label>
         <mat-select
@@ -36,7 +35,7 @@
           >
             <mat-option value="Cuatrimestral">Cuatrimestral</mat-option>
             <mat-option value="Anual">Anual</mat-option>
-            <mat-option value="Excepcional">Excepcional</mat-option>
+            <mat-option value="Por fecha">Por fecha</mat-option>
           </mat-select>
         </mat-form-field>
 
@@ -82,7 +81,13 @@
 
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Materia</mat-label>
-          <input matInput id="materia" name="materia" [(ngModel)]="requerimiento.materia" />
+          <input
+            matInput
+            id="materia"
+            name="materia"
+            placeholder="Ej.: Desarrollo de Software"
+            [(ngModel)]="requerimiento.materia"
+          />
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="w-100">
@@ -132,7 +137,7 @@
             id="requerimiento"
             name="requerimiento"
             rows="3"
-            placeholder="Solicitudes adicionales (software específico, laboratorio de preferencia, etc)"
+            placeholder="Ej.: software específico, laboratorio de preferencia"
             [(ngModel)]="requerimiento.descripcion"
           ></textarea>
         </mat-form-field>
@@ -151,7 +156,7 @@
           id="requerimiento"
           name="requerimiento"
           rows="3"
-          placeholder="Describa cual es su requerimiento para que este ticket sea atendido por un Encargado"
+          placeholder="Ej.: Instalar Node 18 en el laboratorio 2"
           [(ngModel)]="requerimiento.descripcion"
         ></textarea>
       </mat-form-field>

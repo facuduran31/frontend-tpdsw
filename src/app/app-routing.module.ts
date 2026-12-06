@@ -106,11 +106,6 @@ const routes: Routes = [
     canActivate: [verifyTokenDocente],
   },
   {
-    path: 'misrequerimientos/:estado',
-    component: MisRequerimientosComponent,
-    canActivate: [verifyTokenDocente],
-  },
-  {
     path: 'requerimientos/:id',
     component: VerRequerimientoComponent,
     canActivate: [verifyTokenEncargado],

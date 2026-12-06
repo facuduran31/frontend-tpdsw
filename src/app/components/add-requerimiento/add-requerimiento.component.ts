@@ -57,14 +57,10 @@ export class AddRequerimientoComponent implements OnInit {
   }
 
   loadRequerimiento(idRequerimiento: number) {
-    this.requerimientoService.getRequerimiento(idRequerimiento).subscribe(
-      (response) => {
-        if (response) {
-          this.requerimiento = response;
-        }
-      },
-      (error) => this.dialogService.errorGenerico(error),
-    );
+    this.requerimientoService.getRequerimiento(idRequerimiento).subscribe({
+      next: (response) => (this.requerimiento = response),
+      error: (error) => this.dialogService.errorGenerico(error),
+    });
   }
 
   openRequerimientoGuardadoModal(isEdit: boolean): void {
@@ -124,10 +120,35 @@ export class AddRequerimientoComponent implements OnInit {
     }
 
     this.requerimientoService
-      .guardarRequerimiento(this.requerimiento, this.isEdit)
-      .subscribe(
-        (response) => this.openRequerimientoGuardadoModal(this.isEdit),
-        (error) => this.dialogService.errorGenerico(error),
-      );
+      .guardarRequerimiento(this.datosParaEnviar(), this.requerimiento.idRequerimiento)
+      .subscribe({
+        next: () => this.openRequerimientoGuardadoModal(this.isEdit),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
+  }
+
+  // Manda solo los campos que la API espera (el GET trae también docente, laboratorio, etc.).
+  datosParaEnviar(): Partial<Requerimiento> {
+    const r = this.requerimiento;
+    if (r.tipoRequerimiento === 'Otro') {
+      return { tipoRequerimiento: r.tipoRequerimiento, descripcion: r.descripcion };
+    }
+    return {
+      tipoRequerimiento: r.tipoRequerimiento,
+      tipoReserva: r.tipoReserva,
+      materia: r.materia,
+      descripcion: r.descripcion,
+      fechaInicio: r.fechaInicio,
+      // Una reserva "Por fecha" es de un solo día: la fecha de fin es la misma.
+      fechaFin: r.tipoReserva === 'Por fecha' ? r.fechaInicio : r.fechaFin,
+      // La API espera HH:MM (el GET puede devolver HH:MM:SS).
+      horaInicio: r.horaInicio ? r.horaInicio.slice(0, 5) : null,
+      horaFin: r.horaFin ? r.horaFin.slice(0, 5) : null,
+      hdmi: r.hdmi,
+      vga: r.vga,
+      mouse: r.mouse,
+      zapatilla: r.zapatilla,
+      proyector: r.proyector,
+    };
   }
 }

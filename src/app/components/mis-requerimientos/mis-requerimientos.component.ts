@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Requerimiento } from 'src/app/model/Requerimiento';
-import { RequerimientosService } from 'src/app/services/requerimientos.service';
-import { DialogService } from 'src/app/services/dialog.service';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Requerimiento } from 'src/app/model/Requerimiento';
+import { DialogService } from 'src/app/services/dialog.service';
+import { RequerimientosService } from 'src/app/services/requerimientos.service';
 
 @Component({
   selector: 'app-mis-requerimientos',
@@ -10,9 +10,10 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./mis-requerimientos.component.css'],
 })
 export class MisRequerimientosComponent implements OnInit {
-  estadoRequerimientos: string = '';
+  titulo = 'Todos mis requerimientos';
+  estado = '';
   requerimientos: Requerimiento[] = [];
-  columnas = ['id', 'estado', 'comentario', 'acciones'];
+  columnas = ['id', 'tipo', 'estado', 'laboratorio', 'comentario', 'acciones'];
 
   constructor(
     private requerimientosService: RequerimientosService,
@@ -21,48 +22,51 @@ export class MisRequerimientosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    let legajo = localStorage.getItem('legajo');
-
-    if (legajo) {
-      this.requerimientosService
-        .getRequerimientoByIdDocente(+legajo)
-        .subscribe((requerimientos) => {
-          console.log(requerimientos);
-          if (requerimientos) {
-            this.estadoRequerimientos =
-              this.route.snapshot.paramMap.get('estado') || '';
-            if (this.estadoRequerimientos == 'Pendiente') {
-              this.requerimientos = requerimientos.filter(
-                (requerimiento) =>
-                  requerimiento.estado === this.estadoRequerimientos ||
-                  requerimiento.estado == 'Atendido',
-              );
-            } else {
-              this.requerimientos = requerimientos.filter(
-                (requerimiento) =>
-                  requerimiento.estado === this.estadoRequerimientos,
-              );
-            }
-          }
-        });
-    }
+    // El estado viene en la URL: /misrequerimientos?estado=Pendiente,Atendido
+    this.route.queryParamMap.subscribe((params) => {
+      this.estado = params.get('estado') ?? '';
+      if (this.estado === 'Pendiente,Atendido') {
+        this.titulo = 'Requerimientos en curso';
+      } else if (this.estado === 'Finalizado,Cancelado') {
+        this.titulo = 'Historial de requerimientos';
+      } else {
+        this.titulo = 'Todos mis requerimientos';
+      }
+      this.cargar();
+    });
   }
 
-  async openModal(requerimiento: Requerimiento) {
+  cargar(): void {
+    const legajo = localStorage.getItem('legajo');
+    if (!legajo) {
+      return;
+    }
+    this.requerimientosService.getRequerimientosDeDocente(legajo, this.estado).subscribe({
+      next: (res) => (this.requerimientos = res),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
+  }
+
+  // El docente solo edita mientras el encargado no lo haya tocado.
+  puedeEditar(requerimiento: Requerimiento): boolean {
+    return requerimiento.estado === 'Pendiente';
+  }
+
+  puedeCancelar(requerimiento: Requerimiento): boolean {
+    return requerimiento.estado === 'Pendiente' || requerimiento.estado === 'Atendido';
+  }
+
+  async cancelar(requerimiento: Requerimiento) {
     const confirmado = await this.dialogService.confirm(
-      '¿Seguro que desea eliminar el requerimiento?',
+      '¿Seguro que desea cancelar el requerimiento?',
+      'Confirme la acción antes de continuar.',
+      'Cancelar requerimiento',
     );
     if (confirmado && requerimiento.idRequerimiento) {
-      this.requerimientosService
-        .eliminarRequerimiento(requerimiento.idRequerimiento)
-        .subscribe(
-          (res) => {
-            this.ngOnInit();
-          },
-          (err) => {
-            console.log(err);
-          },
-        );
+      this.requerimientosService.cancelarRequerimiento(requerimiento.idRequerimiento).subscribe({
+        next: () => this.cargar(),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
     }
   }
 }
