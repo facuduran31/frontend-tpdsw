@@ -1,9 +1,10 @@
-FROM node:18 AS build
+# Angular 15 no soporta Node mas nuevo que 18: no subir esta version.
+FROM node:18-alpine AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 COPY . .
 RUN npm run build

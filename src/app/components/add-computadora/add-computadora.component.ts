@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Computadora } from 'src/app/model/Computadora';
+import { ArchivosService } from 'src/app/services/archivos.service';
 import { ComputadorasService } from 'src/app/services/computadoras.service';
 import { DialogService } from 'src/app/services/dialog.service';
-import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environment/environment';
 
 @Component({
@@ -14,113 +14,91 @@ import { environment } from 'src/environment/environment';
 export class AddComputadoraComponent implements OnInit {
   computadora: Computadora = {
     idComputadora: 0,
-    imagen: '',
+    imagen: null,
     procesador: '',
     descripcionRam: '',
     descripcionAlmacenamiento: '',
     laboratorioIdLaboratorio: 0,
   };
 
-  images = '';
+  // Archivo elegido en el input; si no se eligió ninguno queda en null y no se sube nada.
+  archivo: File | null = null;
 
   isEdit: boolean = false;
 
-  imgURL: string = '../../assets/img/noimage.jpg';
+  imgURL: string = 'assets/img/noimage.jpg';
 
   constructor(
     private computadorasService: ComputadorasService,
+    private archivosService: ArchivosService,
     private route: ActivatedRoute,
     private dialogService: DialogService,
     private router: Router,
-    private http: HttpClient,
   ) {}
 
   openComputadoraGuardadoModal(isEdit: boolean): void {
     const mensaje = isEdit
-      ? 'Se ha editado con éxito el computadora'
-      : 'Se ha creado con éxito el computadora';
+      ? 'Se ha editado con éxito la computadora'
+      : 'Se ha creado con éxito la computadora';
     this.dialogService.alert(mensaje, isEdit ? 'Edición completa' : 'Carga completa').then(() => {
       this.router.navigate(['/laboratorios/' + this.route.snapshot.params['id']]);
     });
   }
 
   ngOnInit(): void {
-    this.computadora.laboratorioIdLaboratorio = Number(
-      this.route.snapshot.params['id'],
-    );
+    this.computadora.laboratorioIdLaboratorio = Number(this.route.snapshot.params['id']);
 
-    const routeSnapshot = this.route.snapshot;
-    if (
-      routeSnapshot.url.length > 0 &&
-      routeSnapshot.url[2].path === 'editar'
-    ) {
+    const idComputadora = this.route.snapshot.params['idComputadora'];
+    if (idComputadora) {
       this.isEdit = true;
-    }
-
-    if (this.isEdit) {
-      const idComputadora = Number(routeSnapshot.url[3].path);
-      this.loadComputadora(idComputadora);
+      this.loadComputadora(Number(idComputadora));
     }
   }
 
   private loadComputadora(idComputadora: number) {
-    this.computadorasService.getComputadora(idComputadora).subscribe(
-      (computadora) => {
+    this.computadorasService.getComputadora(idComputadora).subscribe({
+      next: (computadora) => {
         if (computadora != null) {
           this.computadora = computadora;
-          // Si hay una imagen cargada, mostrarla
           if (this.computadora.imagen) {
             this.imgURL = environment.url + '/' + this.computadora.imagen;
           }
         }
       },
-      (error) => {
-        console.error('Error al obtener el computadora:', error);
-      },
-    );
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
-  selectImage(event: any) {
-    if (event.target.files.length > 0) {
-      const file = event.target.files[0];
+  // Se llama con (change) del input file: guarda el archivo y muestra una vista previa.
+  selectImage(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.archivo = input.files[0];
       const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = (event: any) => {
-        this.imgURL = event.target.result;
-      };
-      this.images = file;
+      reader.onload = () => (this.imgURL = reader.result as string);
+      reader.readAsDataURL(this.archivo);
     }
   }
 
   guardarComputadora(): void {
-    if (this.computadora != null) {
-      this.computadorasService
-        .guardarComputadora(this.computadora, this.isEdit)
-        .subscribe(
-          (response) => {
-            this.openComputadoraGuardadoModal(this.isEdit);
-          },
-          (error) => {
-            this.dialogService.errorGenerico(error);
-            console.log(error, this.computadora);
-          },
-        );
-    }
+    this.computadorasService.guardarComputadora(this.computadora, this.isEdit).subscribe({
+      next: () => this.openComputadoraGuardadoModal(this.isEdit),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
   onSubmit(): void {
-    const formData = new FormData();
-    formData.append('file', this.images);
-    this.http.post(environment.url + '/file', formData).subscribe(
-      (response: any) => {
-        this.computadora.imagen = response;
-        console.log(this.computadora);
+    if (!this.archivo) {
+      this.guardarComputadora();
+      return;
+    }
+    // Primero se sube la imagen; si falla no se guarda la computadora.
+    this.archivosService.subirImagen(this.archivo).subscribe({
+      next: (respuesta) => {
+        this.computadora.imagen = respuesta.imagen;
         this.guardarComputadora();
       },
-      (error) => {
-        this.guardarComputadora();
-        console.log(error);
-      },
-    );
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 }

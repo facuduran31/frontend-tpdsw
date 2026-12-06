@@ -50,28 +50,22 @@ export class AddLaboratorioComponent implements OnInit {
   }
 
   private loadLaboratorio(idLaboratorio: number) {
-    this.laboratoriosService.getLaboratorio(idLaboratorio).subscribe(
-      (laboratorio) => {
+    this.laboratoriosService.getLaboratorio(idLaboratorio).subscribe({
+      next: (laboratorio) => {
         if (laboratorio != null) {
           this.laboratorio = laboratorio;
         }
       },
-      (error) => {
-        console.error('Error al obtener el laboratorio:', error);
-      },
-    );
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
   onSubmit(): void {
     this.laboratoriosService
       .guardarLaboratorio(this.laboratorio, this.isEdit)
-      .subscribe(
-        (response) => {
-          this.openLaboratorioGuardadoModal(this.isEdit);
-        },
-        (error) => {
-          this.dialogService.errorGenerico(error);
-        },
-      );
+      .subscribe({
+        next: () => this.openLaboratorioGuardadoModal(this.isEdit),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
   }
 }

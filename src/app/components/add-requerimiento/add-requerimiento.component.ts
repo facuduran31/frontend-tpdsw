@@ -7,7 +7,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-add-requerimiento',
   templateUrl: './add-requerimiento.component.html',
-  styleUrls: ['./add-requerimiento.component.css'],
 })
 export class AddRequerimientoComponent implements OnInit {
   isEdit: boolean = false;

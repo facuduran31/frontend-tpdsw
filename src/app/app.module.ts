@@ -4,14 +4,12 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { MaquinasVirtualesComponent } from './components/maquinas-virtuales/maquinas-virtuales.component';
-import { MaquinasVirtualesService } from './services/maquinas-virtuales.service';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AddMaquinaVirtualComponent } from './components/add-maquina-virtual/add-maquina-virtual.component';
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
 import { LaboratoriosComponent } from './components/laboratorios/laboratorios.component';
-import { FooterComponent } from './components/footer/footer.component';
 import { PaneldocentesComponent } from './components/paneldocentes/paneldocentes.component';
 import { AddRequerimientoComponent } from './components/add-requerimiento/add-requerimiento.component';
 import { AddLaboratorioComponent } from './components/add-laboratorio/add-laboratorio.component';
@@ -41,7 +39,6 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     MaquinasVirtualesComponent,
     AddMaquinaVirtualComponent,
     LoginComponent,
-    FooterComponent,
     PaneldocentesComponent,
     LaboratoriosComponent,
     ConfirmDialogComponent,
@@ -73,7 +70,6 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     MatCheckboxModule,
   ],
   providers: [
-    MaquinasVirtualesService,
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
   ],
   bootstrap: [AppComponent],

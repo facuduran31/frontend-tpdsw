@@ -51,30 +51,22 @@ export class AddMaquinaVirtualComponent implements OnInit {
   }
 
   private loadMaquinaVirtual(idMaquinaVirtual: number) {
-    this.maquinasService.getMaquinaVirtual(idMaquinaVirtual).subscribe(
-      (maquinaVirtual) => {
+    this.maquinasService.getMaquinaVirtual(idMaquinaVirtual).subscribe({
+      next: (maquinaVirtual) => {
         if (maquinaVirtual != null) {
           this.maquinaVirtual = maquinaVirtual;
-          console.log(this.maquinaVirtual);
-          console.log(this.maquinaVirtual.sistemaOperativo);
         }
       },
-      (error) => {
-        console.error('Error al obtener la máquina virtual:', error);
-      },
-    );
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 
   onSubmit(): void {
     this.maquinasService
       .guardarMaquinaVirtual(this.maquinaVirtual, this.isEdit)
-      .subscribe(
-        (response) => {
-          this.openMaquinaGuardadaModal(this.isEdit);
-        },
-        (error) => {
-          this.dialogService.errorGenerico(error);
-        },
-      );
+      .subscribe({
+        next: () => this.openMaquinaGuardadaModal(this.isEdit),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
   }
 }

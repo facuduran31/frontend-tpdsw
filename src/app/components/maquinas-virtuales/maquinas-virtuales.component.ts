@@ -33,26 +33,16 @@ export class MaquinasVirtualesComponent implements OnInit {
   borrarMaquinaVirtual(maquinaVirtual: MaquinaVirtual): void {
     this.maquinasService
       .eliminarMaquinaVirtual(maquinaVirtual.idMaquinaVirtual)
-      .subscribe(
-        (maquinaVirtual) => {
-          this.obtenerMaquinasVirtuales();
-        },
-        (error) => {
-          console.log('Error al borrar la máquina virtual:', error);
-        },
-      );
+      .subscribe({
+        next: () => this.obtenerMaquinasVirtuales(),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
   }
 
   obtenerMaquinasVirtuales(): void {
-    this.maquinasService.getMaquinasVirtuales().subscribe(
-      (maquinas) => {
-        if (maquinas != null) {
-          this.maquinasVirtuales = maquinas;
-        }
-      },
-      (error) => {
-        console.log('Error al obtener las máquinas virtuales:', error);
-      },
-    );
+    this.maquinasService.getMaquinasVirtuales().subscribe({
+      next: (maquinas) => (this.maquinasVirtuales = maquinas ?? []),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 }

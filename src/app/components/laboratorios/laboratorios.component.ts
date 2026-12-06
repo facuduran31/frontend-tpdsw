@@ -33,26 +33,16 @@ export class LaboratoriosComponent implements OnInit {
   borrarLaboratorio(laboratorio: Laboratorio): void {
     this.laboratoriosService
       .eliminarLaboratorio(laboratorio.idLaboratorio)
-      .subscribe(
-        (maquinaVirtual) => {
-          this.obtenerLaboratorios();
-        },
-        (error) => {
-          console.log('Error al borrar el laboratorio:', error);
-        },
-      );
+      .subscribe({
+        next: () => this.obtenerLaboratorios(),
+        error: (err) => this.dialogService.errorGenerico(err),
+      });
   }
 
   obtenerLaboratorios(): void {
-    this.laboratoriosService.getLaboratorios().subscribe(
-      (laboratorios) => {
-        if (laboratorios != null) {
-          this.laboratorios = laboratorios;
-        }
-      },
-      (error) => {
-        console.log('Error al obtener los laboratorios:', error);
-      },
-    );
+    this.laboratoriosService.getLaboratorios().subscribe({
+      next: (laboratorios) => (this.laboratorios = laboratorios ?? []),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 }
