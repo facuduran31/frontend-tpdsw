@@ -1,6 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Computadora } from 'src/app/model/Computadora';
-import { ComputadorasService } from 'src/app/services/computadoras.service';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DialogService } from 'src/app/services/dialog.service';
 
 @Component({
@@ -13,25 +11,17 @@ export class CardComponent {
   @Input() titulo: string = '';
   @Input() descripciones: string[] = [];
   @Input() imagen: string = '';
-  @Input() isEditable: boolean = true;
+  // El padre es quien borra: la card solo avisa qué id se confirmó eliminar.
+  @Output() eliminar = new EventEmitter<number>();
 
-  constructor(
-    private dialogService: DialogService,
-    private computadoraService: ComputadorasService,
-  ) {}
+  constructor(private dialogService: DialogService) {}
 
   async borrarComputadora(id: number) {
     const confirmado = await this.dialogService.confirm(
       '¿Seguro que desea eliminar la computadora?',
     );
     if (confirmado) {
-      this.computadoraService.eliminarComputadora(id).subscribe(() => {
-        window.location.reload();
-      });
+      this.eliminar.emit(id);
     }
-  }
-
-  openModal(id: any) {
-    this.borrarComputadora(id);
   }
 }

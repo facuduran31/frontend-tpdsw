@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 
@@ -8,10 +7,7 @@ import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dia
   providedIn: 'root',
 })
 export class DialogService {
-  constructor(
-    private dialog: MatDialog,
-    private router: Router,
-  ) {}
+  constructor(private dialog: MatDialog) {}
 
   async alert(mensaje: string, titulo = 'Aviso'): Promise<void> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
@@ -20,12 +16,15 @@ export class DialogService {
     await firstValueFrom(dialogRef.afterClosed());
   }
 
-  async errorGenerico(error?: { status?: number }): Promise<void> {
+  // Muestra el mensaje que mandó la API (o uno genérico) sin sacar al usuario de la pantalla.
+  async errorGenerico(error?: any): Promise<void> {
     if (error?.status === 401) {
       return;
     }
-    await this.alert('No se ha podido procesar la solicitud.', 'Se ha producido un error');
-    this.router.navigate(['']);
+    await this.alert(
+      error?.error?.mensaje ?? 'No se ha podido procesar la solicitud.',
+      'Se ha producido un error',
+    );
   }
 
   async confirm(

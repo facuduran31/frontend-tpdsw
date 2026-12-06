@@ -1,13 +1,12 @@
 <app-navbar></app-navbar>
 
 <div class="container">
-  <div class="d-flex justify-content-between mt-5">
+  <div class="d-flex justify-content-between mt-4">
     <button
       type="button"
-      class="btn btn-primary fs-2 text-align-right rounded"
-      [routerLink]="'../'"
-      aria-label="Close"
-      id="btnClose"
+      class="btn btn-primary rounded"
+      routerLink="/laboratorios"
+      aria-label="Volver"
     >
       <i class="fa-solid fa-arrow-left"></i>
     </button>
@@ -20,20 +19,21 @@
     </button>
   </div>
 
-  <div class="mt-5 d-flex justify-content-center align-items-center h-100">
-    <div class="d-flex flex-wrap justify-content-center">
+  <div class="row g-3 mt-2">
+    <div
+      class="col-12 col-md-6 col-lg-4"
+      *ngFor="let computadora of computadoras"
+    >
       <app-card
-        *ngFor="let computadora of computadoras"
-        class="m-3"
-        [titulo]="'ID: ' + computadora.idComputadora.toString()"
-        [imagen]="imageBaseUrl + '/' + computadora.imagen"
+        [titulo]="'ID: ' + computadora.idComputadora"
+        [imagen]="computadora.imagen ? imageBaseUrl + '/' + computadora.imagen : ''"
         [id]="computadora.idComputadora"
         [descripciones]="[
           'Almacenamiento: ' + computadora.descripcionAlmacenamiento,
           'RAM: ' + computadora.descripcionRam,
           'Procesador: ' + computadora.procesador,
         ]"
-        [isEditable]="true"
+        (eliminar)="borrarComputadora($event)"
       >
       </app-card>
     </div>

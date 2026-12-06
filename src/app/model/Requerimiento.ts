@@ -1,9 +1,11 @@
+import { EstadoRequerimiento, TipoReserva } from './tipos';
+
 export interface Requerimiento {
   idRequerimiento: number | null;
   tipoRequerimiento: string;
-  tipoReserva: string;
+  tipoReserva: TipoReserva | '';
   materia: string;
-  estado: string;
+  estado: EstadoRequerimiento | '';
   comentarioEncargado: string;
   legajoEncargado: string | null;
   legajoDocente: string | null;
@@ -18,5 +20,11 @@ export interface Requerimiento {
   fechaFin: string | null;
   horaInicio: string | null;
   horaFin: string | null;
-  docente: string;
+  // Vienen en el listado (join en la consulta).
+  nombreDocente?: string;
+  apellidoDocente?: string;
+  nombreLaboratorio?: string | null;
+  // Vienen en el detalle (GET /:id).
+  docente?: { legajo: string; nombre: string; apellido: string; email: string };
+  laboratorio?: { idLaboratorio: number; nombreLaboratorio: string } | null;
 }

@@ -1,8 +1,8 @@
 export interface Computadora {
   idComputadora: number;
-  imagen: string;
+  imagen: string | null;
   procesador: string;
   descripcionRam: string;
   descripcionAlmacenamiento: string;
-  laboratorio_idLaboratorio: number;
+  laboratorioIdLaboratorio: number;
 }

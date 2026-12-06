@@ -19,7 +19,7 @@
           Tipo de Requerimiento: {{ requerimiento.tipoRequerimiento }}
         </li>
         <li class="list-group-item">Estado: {{ requerimiento.estado }}</li>
-        <li class="list-group-item">Docente: {{ requerimiento.docente }}</li>
+        <li class="list-group-item">Docente: {{ requerimiento.docente?.apellido }}, {{ requerimiento.docente?.nombre }}</li>
         <li
           class="list-group-item"
           *ngIf="requerimiento.tipoRequerimiento == 'Reserva de laboratorio'"

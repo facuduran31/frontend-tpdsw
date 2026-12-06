@@ -32,7 +32,6 @@ export class AddRequerimientoComponent implements OnInit {
     horaFin: null,
     proyector: false,
     zapatilla: false,
-    docente: '',
   };
 
   constructor(

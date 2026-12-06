@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { DocentesService } from 'src/app/services/docentes.service';
+import { LoginService } from 'src/app/services/login.service';
 
 @Component({
   selector: 'app-navbar',
@@ -12,28 +12,20 @@ export class NavbarComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private docentesService: DocentesService,
+    private loginService: LoginService,
   ) {}
 
   ngOnInit(): void {
-    let legajo = localStorage.getItem('legajo');
-    if (legajo) {
-      this.docentesService.getDocenteByLegajo(legajo).subscribe(
-        (res) => {
-          if (res) {
-            if (res.tipoUsuario == 'Encargado') {
-              this.isEncargado = true;
-            }
-          }
-        },
-        (err) => console.log(err),
-      );
+    if (localStorage.getItem('token')) {
+      this.loginService.verifyToken().subscribe({
+        next: (usuario) => (this.isEncargado = usuario.esEncargado()),
+        error: () => (this.isEncargado = false),
+      });
     }
   }
 
   logout() {
-    localStorage.removeItem('token');
-
+    localStorage.clear();
     this.router.navigate(['/login']);
   }
 }

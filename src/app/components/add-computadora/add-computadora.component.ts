@@ -18,7 +18,7 @@ export class AddComputadoraComponent implements OnInit {
     procesador: '',
     descripcionRam: '',
     descripcionAlmacenamiento: '',
-    laboratorio_idLaboratorio: 0,
+    laboratorioIdLaboratorio: 0,
   };
 
   images = '';
@@ -45,7 +45,7 @@ export class AddComputadoraComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.computadora.laboratorio_idLaboratorio = Number(
+    this.computadora.laboratorioIdLaboratorio = Number(
       this.route.snapshot.params['id'],
     );
 

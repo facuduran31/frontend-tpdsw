@@ -9,6 +9,9 @@ import { DialogService } from 'src/app/services/dialog.service';
   styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
+  email: string = '';
+  password: string = '';
+
   constructor(
     private loginService: LoginService,
     private router: Router,
@@ -17,50 +20,30 @@ export class LoginComponent {
     this.validarSesionActiva();
   }
 
-  email: string = '';
-  password: string = '';
-  token: string = '';
-
   login() {
-    this.loginService.login(this.email, this.password).subscribe(
-      (response) => {
-        this.token = response.token;
-        localStorage.setItem('token', this.token);
+    this.loginService.login(this.email, this.password).subscribe({
+      next: (response) => {
+        localStorage.setItem('token', response.token);
         localStorage.setItem('legajo', response.usuarioAutenticado.legajo);
         this.validarSesionActiva();
       },
-      (error) => {
-        console.log(error);
-        this.openModal();
-      },
-    );
+      error: (err) =>
+        this.dialogService.alert(
+          err.error?.mensaje ?? 'El email o la contraseña son incorrectos.',
+          'Error al iniciar sesión',
+        ),
+    });
   }
 
-  openModal() {
-    this.dialogService
-      .alert(
-        'El email o la contraseña son incorrectos, por favor verifique los datos ingresados.',
-        'Error al iniciar sesión',
-      )
-      .then(() => this.router.navigate(['']));
-  }
-
+  // Si ya hay una sesión válida, va directo al panel que corresponde al rol.
   validarSesionActiva() {
-    const token = localStorage.getItem('token');
-    if (token != null) {
-      this.loginService.verifyToken().subscribe((response) => {
-        if (response.isTokenExpirado == true) {
-          this.router.navigate(['']);
-        } else {
-          if (response.usuarioAutenticado.tipoUsuario === 'Encargado') {
-            this.router.navigate(['/panelencargado']);
-          } else {
-            this.router.navigate(['/paneldocente']);
-          }
-        }
-      });
-    } else {
-      this.router.navigate(['']);
+    if (localStorage.getItem('token') == null) {
+      return;
     }
+    this.loginService.verifyToken().subscribe({
+      next: (usuario) =>
+        this.router.navigate([usuario.esEncargado() ? '/panelencargado' : '/paneldocente']),
+      error: () => localStorage.clear(),
+    });
   }
 }

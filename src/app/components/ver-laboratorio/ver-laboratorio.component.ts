@@ -1,6 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Computadora } from 'src/app/model/Computadora';
+import { ComputadorasService } from 'src/app/services/computadoras.service';
+import { DialogService } from 'src/app/services/dialog.service';
 import { LaboratorioService } from 'src/app/services/laboratorios.service';
 import { environment } from 'src/environment/environment';
 
@@ -10,28 +12,34 @@ import { environment } from 'src/environment/environment';
   styleUrls: ['./ver-laboratorio.component.css'],
 })
 export class VerLaboratorioComponent implements OnInit {
-  @Input() computadoras: Computadora[] = [];
-
+  computadoras: Computadora[] = [];
   imageBaseUrl = environment.url;
+  idLaboratorio = 0;
 
   constructor(
     private route: ActivatedRoute,
     private laboratorioService: LaboratorioService,
+    private computadorasService: ComputadorasService,
+    private dialogService: DialogService,
   ) {}
 
   ngOnInit(): void {
-    const idLaboratorio = this.route.snapshot.params['id'];
-    this.laboratorioService
-      .getComputadorasByLaboratorioId(idLaboratorio)
-      .subscribe(
-        (computadoras) => {
-          if (computadoras != null) {
-            this.computadoras = computadoras;
-          }
-        },
-        (error) => {
-          console.log(error);
-        },
-      );
+    this.idLaboratorio = Number(this.route.snapshot.params['id']);
+    this.cargarComputadoras();
+  }
+
+  cargarComputadoras(): void {
+    this.laboratorioService.getComputadorasByLaboratorioId(this.idLaboratorio).subscribe({
+      next: (computadoras) => (this.computadoras = computadoras ?? []),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
+  }
+
+  // Handler del @Output eliminar de la card: borra y recarga la lista.
+  borrarComputadora(id: number): void {
+    this.computadorasService.eliminarComputadora(id).subscribe({
+      next: () => this.cargarComputadoras(),
+      error: (err) => this.dialogService.errorGenerico(err),
+    });
   }
 }

@@ -39,7 +39,6 @@ export class RequerimientosService {
   }
 
   crearRequerimiento(requerimiento: Requerimiento): Observable<{ id: number }> {
-    requerimiento.legajoDocente = localStorage.getItem('legajo');
     requerimiento.estado = 'Pendiente';
     return this.http.post<{ id: number }>(this.apiUrl, requerimiento);
   }
