@@ -2,3 +2,12 @@ html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 /* Las tablas de Material se desplazan hacia el costado en pantallas chicas en lugar de desbordar la página */
 .tabla-scroll { overflow-x: auto; }
+/* Los botones de Material toman la forma de los de Lux: mayúsculas, letra espaciada y peso 600 */
+.mdc-button.mat-mdc-raised-button,
+.mdc-button.mat-mdc-unelevated-button,
+.mdc-button.mat-mdc-outlined-button,
+.mdc-button.mat-mdc-button {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}

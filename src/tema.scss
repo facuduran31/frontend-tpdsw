@@ -1,0 +1,18 @@
+// Tema de Angular Material con los colores del tema Lux de Bootstrap (Bootswatch), para que los botones
+// y campos de Material combinen con los de Bootstrap. Reemplaza al tema prearmado indigo-pink.
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Paletas de Material más parecidas a Lux: negro (primary), naranja (warning) y rojo (danger).
+$primario: mat.define-palette(mat.$grey-palette, 900);
+$acento: mat.define-palette(mat.$orange-palette, 300);
+$alerta: mat.define-palette(mat.$red-palette, 400);
+
+$tema: mat.define-light-theme((
+  color: (primary: $primario, accent: $acento, warn: $alerta),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($tema);

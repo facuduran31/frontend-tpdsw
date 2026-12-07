@@ -48,12 +48,12 @@
           <li class="list-group-item">Zapatilla: {{ requerimiento.zapatilla ? "Sí" : "No" }}</li>
           <li class="list-group-item">Proyector: {{ requerimiento.proyector ? "Sí" : "No" }}</li>
         </ng-container>
-        <li class="list-group-item">Descripción: {{ requerimiento.descripcion }}</li>
+        <li class="list-group-item" *ngIf="requerimiento.descripcion">Descripción: {{ requerimiento.descripcion }}</li>
       </ul>
     </div>
 
     <div class="col-12 col-lg-5">
-      <h2 class="fs-4">Atender</h2>
+      <h2 class="fs-4 mb-3">Atender</h2>
       <p *ngIf="!puedeAtender()">
         Este requerimiento está {{ requerimiento.estado }} y ya no se puede modificar.
       </p>

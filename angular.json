@@ -25,7 +25,7 @@
               "src/assets"
             ],
             "styles": [
-              "@angular/material/prebuilt-themes/indigo-pink.css",
+              "src/tema.scss",
               "node_modules/bootswatch/dist/lux/bootstrap.min.css",
               "src/styles.css"
             ],
@@ -100,7 +100,7 @@
               "src/assets"
             ],
             "styles": [
-              "@angular/material/prebuilt-themes/indigo-pink.css",
+              "src/tema.scss",
               "src/styles.css"
             ],
             "scripts": []
