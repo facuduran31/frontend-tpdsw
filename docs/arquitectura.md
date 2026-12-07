@@ -106,7 +106,7 @@ Mobile first con la grilla de Bootstrap:
 | `@angular/*` | Framework: componentes, router, formularios (`FormsModule`, `ngModel`), `HttpClient`, animaciones |
 | `@angular/material` y `@angular/cdk` | Componentes de Material: tabla, campos, select, checkbox, botón, diálogo |
 | `bootstrap` | Grilla y utilidades de CSS, y el JS del menú colapsable |
-| `bootswatch` | Tema Lux de Bootstrap (la identidad visual) |
+| `bootswatch` | Tema Lux de Bootstrap (la identidad visual). `src/tema.scss` arma el tema de Material con los mismos colores |
 | `rxjs` | Observables: respuestas HTTP, `map`, `catchError`, `firstValueFrom` |
 | `zone.js`, `tslib` | Requeridos por Angular |
 | `karma`, `jasmine-core` y afines (dev) | Tests unitarios en el navegador |
