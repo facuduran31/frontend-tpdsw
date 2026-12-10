@@ -29,5 +29,5 @@ npm start          # ng serve en http://localhost:4280
 
 | Rol | Email | Contraseña |
 |---|---|---|
-| Encargado | `encargado@demo.com` | `123456` |
-| Docente | `docente@demo.com` | `123456` |
+| Encargado | `encargado@demo.com` | `salademo2026` |
+| Docente | `docente@demo.com` | `salademo2026` |

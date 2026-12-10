@@ -15,7 +15,7 @@ async function cerrarDialogo(page: Page) {
 
 test('el docente registra un requerimiento y el encargado lo atiende', async ({ page }) => {
   // 1. El docente inicia sesión y registra una reserva de laboratorio
-  await iniciarSesion(page, 'docente@demo.com', '123456');
+  await iniciarSesion(page, 'docente@demo.com', 'salademo2026');
   await expect(page).toHaveURL(/paneldocente/);
 
   await page.getByRole('button', { name: 'Nuevo requerimiento' }).click();
@@ -42,7 +42,7 @@ test('el docente registra un requerimiento y el encargado lo atiende', async ({ 
   await expect(page).toHaveURL(/login/);
 
   // 3. El encargado inicia sesión, filtra por Pendiente y abre el requerimiento
-  await iniciarSesion(page, 'encargado@demo.com', '123456');
+  await iniciarSesion(page, 'encargado@demo.com', 'salademo2026');
   await expect(page).toHaveURL(/panelencargado/);
   await page.goto('/requerimientos');
   await page.locator('#filtroEstado').click();
