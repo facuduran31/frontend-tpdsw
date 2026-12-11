@@ -30,6 +30,7 @@
           matInput
           id="nombre"
           name="nombre"
+          maxlength="100"
           placeholder="Ej.: María"
           [(ngModel)]="docente.nombre"
         />
@@ -40,6 +41,7 @@
           matInput
           id="apellido"
           name="apellido"
+          maxlength="100"
           placeholder="Ej.: Gómez"
           [(ngModel)]="docente.apellido"
         />
@@ -51,6 +53,7 @@
           type="email"
           id="email"
           name="email"
+          maxlength="100"
           placeholder="Ej.: mgomez@frro.utn.edu.ar"
           [(ngModel)]="docente.email"
         />
@@ -62,6 +65,7 @@
           type="password"
           id="password"
           name="password"
+          maxlength="72"
           autocomplete="new-password"
           [placeholder]="isEdit ? 'Dejar vacía para no cambiarla' : 'Ej.: clave2026'"
           [(ngModel)]="docente.password"

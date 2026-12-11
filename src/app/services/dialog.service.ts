@@ -21,6 +21,13 @@ export class DialogService {
     if (error?.status === 401) {
       return;
     }
+    // Un 400 de validación trae el detalle por campo: se muestra un renglón por cada problema
+    const errores: { campo: string; mensaje: string }[] = error?.error?.errores ?? [];
+    if (errores.length > 0) {
+      const renglones = errores.map((e) => '• ' + e.mensaje).join('\n');
+      await this.alert(renglones, 'Revise el formulario');
+      return;
+    }
     await this.alert(
       error?.error?.mensaje ?? 'No se ha podido procesar la solicitud.',
       'Se ha producido un error',

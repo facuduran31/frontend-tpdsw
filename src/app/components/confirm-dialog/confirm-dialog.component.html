@@ -1,5 +1,6 @@
 <h2 mat-dialog-title>{{ data.titulo }}</h2>
-<mat-dialog-content>{{ data.mensaje }}</mat-dialog-content>
+<!-- pre-line respeta los saltos de línea del mensaje (por ejemplo, un error por renglón) -->
+<mat-dialog-content style="white-space: pre-line">{{ data.mensaje }}</mat-dialog-content>
 <mat-dialog-actions align="end">
   <button
     *ngIf="data.confirmar"
