@@ -32,6 +32,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { DocentesComponent } from './components/docentes/docentes.component';
 import { AddDocenteComponent } from './components/add-docente/add-docente.component';
 import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
+import { MiPerfilComponent } from './components/mi-perfil/mi-perfil.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -53,6 +54,7 @@ import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dial
     PanelencargadosComponent,
     DocentesComponent,
     AddDocenteComponent,
+    MiPerfilComponent,
   ],
   imports: [
     BrowserModule,

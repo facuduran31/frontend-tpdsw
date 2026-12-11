@@ -12,7 +12,8 @@ import { MisRequerimientosComponent } from './components/mis-requerimientos/mis-
 import { AddComputadoraComponent } from './components/add-computadora/add-computadora.component';
 import { VerRequerimientosComponent } from './components/ver-requerimientos/ver-requerimientos.component';
 import { VerRequerimientoComponent } from './components/ver-requerimiento/ver-requerimiento.component';
-import { verifyTokenDocente, verifyTokenEncargado } from './guards/login.guard';
+import { verifyTokenDocente, verifyTokenEncargado, verifyTokenLogueado } from './guards/login.guard';
+import { MiPerfilComponent } from './components/mi-perfil/mi-perfil.component';
 import { DocentesComponent } from './components/docentes/docentes.component';
 import { AddDocenteComponent } from './components/add-docente/add-docente.component';
 import { PanelencargadosComponent } from './panelencargados/panelencargados.component';
@@ -20,6 +21,11 @@ import { PanelencargadosComponent } from './panelencargados/panelencargados.comp
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'login', component: LoginComponent },
+  {
+    path: 'perfil',
+    component: MiPerfilComponent,
+    canActivate: [verifyTokenLogueado],
+  },
   {
     path: 'paneldocente',
     component: PaneldocentesComponent,

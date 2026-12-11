@@ -1,0 +1,84 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+  <form class="row">
+    <fieldset class="col-12 col-md-8 col-lg-6">
+      <legend>Mi perfil</legend>
+      <p class="text-muted">Legajo {{ perfil.legajo }} · {{ perfil.tipoUsuario }}</p>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nombre</mat-label>
+        <input
+          matInput
+          id="nombre"
+          name="nombre"
+          maxlength="100"
+          placeholder="Ej.: María"
+          [(ngModel)]="perfil.nombre"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Apellido</mat-label>
+        <input
+          matInput
+          id="apellido"
+          name="apellido"
+          maxlength="100"
+          placeholder="Ej.: Gómez"
+          [(ngModel)]="perfil.apellido"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          id="email"
+          name="email"
+          maxlength="100"
+          placeholder="Ej.: mgomez@frro.utn.edu.ar"
+          [(ngModel)]="perfil.email"
+        />
+      </mat-form-field>
+
+      <h2 class="fs-5 mt-3">Cambiar la contraseña</h2>
+      <p class="text-muted">Déjelas vacías para mantener la contraseña actual.</p>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Contraseña actual</mat-label>
+        <input
+          matInput
+          type="password"
+          id="passwordActual"
+          name="passwordActual"
+          maxlength="72"
+          autocomplete="current-password"
+          placeholder="La que usa hoy para ingresar"
+          [(ngModel)]="perfil.passwordActual"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Contraseña nueva</mat-label>
+        <input
+          matInput
+          type="password"
+          id="password"
+          name="password"
+          maxlength="72"
+          autocomplete="new-password"
+          placeholder="Ej.: clave2026 (mínimo 6 caracteres)"
+          [(ngModel)]="perfil.password"
+        />
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        class="mb-4"
+        [disabled]="guardando"
+        (click)="onSubmit()"
+      >
+        Guardar
+      </button>
+    </fieldset>
+  </form>
+</div>
