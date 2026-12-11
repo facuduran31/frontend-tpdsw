@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Requerimiento } from 'src/app/model/Requerimiento';
 import { DialogService } from 'src/app/services/dialog.service';
 import { RequerimientosService } from 'src/app/services/requerimientos.service';
+import { SesionService } from 'src/app/services/sesion.service';
 
 @Component({
   selector: 'app-mis-requerimientos',
@@ -19,6 +20,8 @@ export class MisRequerimientosComponent implements OnInit {
     private requerimientosService: RequerimientosService,
     private dialogService: DialogService,
     private route: ActivatedRoute,
+    private router: Router,
+    private sesion: SesionService,
   ) {}
 
   ngOnInit(): void {
@@ -37,8 +40,13 @@ export class MisRequerimientosComponent implements OnInit {
   }
 
   cargar(): void {
-    const legajo = localStorage.getItem('legajo');
+    const legajo = this.sesion.legajo();
+    // Sin legajo la sesión está incompleta: se cierra del todo y se vuelve a pedir el ingreso
     if (!legajo) {
+      this.sesion.cerrar();
+      this.dialogService
+        .alert('Su sesión no es válida, por favor inicie sesión nuevamente.', 'Sesión expirada')
+        .then(() => this.router.navigate(['/login']));
       return;
     }
     this.requerimientosService.getRequerimientosDeDocente(legajo, this.estado).subscribe({

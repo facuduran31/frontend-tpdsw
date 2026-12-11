@@ -4,12 +4,14 @@ import { catchError, map, of } from 'rxjs';
 import { TipoUsuario } from '../model/tipos';
 import { LoginService } from '../services/login.service';
 import { DialogService } from '../services/dialog.service';
+import { SesionService } from '../services/sesion.service';
 
 // rolEsperado null significa "cualquier usuario con sesión válida"
 function verificarRol(rolEsperado: TipoUsuario | null) {
   const router = inject(Router);
   const loginService = inject(LoginService);
   const dialogService = inject(DialogService);
+  const sesion = inject(SesionService);
 
   return loginService.verifyToken().pipe(
     map((usuario) => {
@@ -19,8 +21,11 @@ function verificarRol(rolEsperado: TipoUsuario | null) {
       dialogService.alert('No tiene permisos para acceder a esta sección', 'Acceso denegado');
       return router.parseUrl('/');
     }),
-    catchError(() => {
-      localStorage.removeItem('token');
+    // Sin sesión válida se vuelve al login; la sesión se borra solo si la API dijo 401
+    catchError((err) => {
+      if (err.status === 401) {
+        sesion.cerrar();
+      }
       return of(router.parseUrl('/login'));
     }),
   );

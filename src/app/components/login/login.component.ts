@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
 import { DialogService } from 'src/app/services/dialog.service';
+import { SesionService } from 'src/app/services/sesion.service';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class LoginComponent {
     private loginService: LoginService,
     private router: Router,
     private dialogService: DialogService,
+    private sesion: SesionService,
   ) {
     this.validarSesionActiva();
   }
@@ -31,8 +33,7 @@ export class LoginComponent {
     this.guardando = true;
     this.loginService.login(this.email, this.password).subscribe({
       next: (response) => {
-        localStorage.setItem('token', response.token);
-        localStorage.setItem('legajo', response.usuarioAutenticado.legajo);
+        this.sesion.iniciar(response.token, response.usuarioAutenticado.legajo);
         this.validarSesionActiva();
       },
       error: (err) => {
@@ -47,15 +48,23 @@ export class LoginComponent {
 
   // Si ya hay una sesión válida, va directo al panel que corresponde al rol.
   validarSesionActiva() {
-    if (localStorage.getItem('token') == null) {
+    if (this.sesion.token() == null) {
       return;
     }
     this.loginService.verifyToken().subscribe({
       next: (usuario) =>
         this.router.navigate([usuario.esEncargado() ? '/panelencargado' : '/paneldocente']),
-      error: () => {
+      error: (err) => {
         this.guardando = false;
-        localStorage.clear();
+        // Solo un 401 significa que la sesión ya no sirve. Un corte de red o la API caída no la borran.
+        if (err.status === 401) {
+          this.sesion.cerrar();
+          return;
+        }
+        this.dialogService.alert(
+          'No se pudo verificar la sesión. Revise la conexión y vuelva a intentar.',
+          'Sin conexión con el servidor',
+        );
       },
     });
   }

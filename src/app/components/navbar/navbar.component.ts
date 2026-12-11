@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
+import { SesionService } from 'src/app/services/sesion.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,10 +14,11 @@ export class NavbarComponent implements OnInit {
   constructor(
     private router: Router,
     private loginService: LoginService,
+    private sesion: SesionService,
   ) {}
 
   ngOnInit(): void {
-    if (localStorage.getItem('token')) {
+    if (this.sesion.token()) {
       this.loginService.verifyToken().subscribe({
         next: (usuario) => (this.isEncargado = usuario.esEncargado()),
         error: () => (this.isEncargado = false),
@@ -25,7 +27,7 @@ export class NavbarComponent implements OnInit {
   }
 
   logout() {
-    localStorage.clear();
+    this.sesion.cerrar();
     this.router.navigate(['/login']);
   }
 }
