@@ -162,7 +162,14 @@
       </mat-form-field>
       <!-- ========= End Section ========== -->
 
-      <button mat-raised-button color="primary" type="button" class="mt-4" (click)="submit()">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        class="mt-4"
+        [disabled]="guardando"
+        (click)="submit()"
+      >
         Enviar
       </button>
     </fieldset>

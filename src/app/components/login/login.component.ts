@@ -12,6 +12,9 @@ export class LoginComponent {
   email: string = '';
   password: string = '';
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   constructor(
     private loginService: LoginService,
     private router: Router,
@@ -21,17 +24,24 @@ export class LoginComponent {
   }
 
   login() {
+    // El Enter de los campos también llama a login(): si ya hay un pedido en curso, no se manda otro
+    if (this.guardando) {
+      return;
+    }
+    this.guardando = true;
     this.loginService.login(this.email, this.password).subscribe({
       next: (response) => {
         localStorage.setItem('token', response.token);
         localStorage.setItem('legajo', response.usuarioAutenticado.legajo);
         this.validarSesionActiva();
       },
-      error: (err) =>
+      error: (err) => {
+        this.guardando = false;
         this.dialogService.alert(
           err.error?.mensaje ?? 'El email o la contraseña son incorrectos.',
           'Error al iniciar sesión',
-        ),
+        );
+      },
     });
   }
 
@@ -43,7 +53,10 @@ export class LoginComponent {
     this.loginService.verifyToken().subscribe({
       next: (usuario) =>
         this.router.navigate([usuario.esEncargado() ? '/panelencargado' : '/paneldocente']),
-      error: () => localStorage.clear(),
+      error: () => {
+        this.guardando = false;
+        localStorage.clear();
+      },
     });
   }
 }

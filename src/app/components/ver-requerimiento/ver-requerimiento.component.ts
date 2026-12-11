@@ -24,6 +24,9 @@ export class VerRequerimientoComponent implements OnInit {
   // Resultado de la última atención: se muestra en pantalla si se avisó por mail al docente.
   mailEnviado: boolean | null = null;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   constructor(
     private requerimientosService: RequerimientosService,
     private laboratoriosService: LaboratorioService,
@@ -62,6 +65,7 @@ export class VerRequerimientoComponent implements OnInit {
   }
 
   atender(): void {
+    this.guardando = true;
     this.requerimientosService
       .atenderRequerimiento(this.idRequerimiento, {
         estado: this.estadoNuevo,
@@ -70,6 +74,7 @@ export class VerRequerimientoComponent implements OnInit {
       })
       .subscribe({
         next: (res) => {
+          this.guardando = false; // acá se queda en la misma pantalla, así que se libera el botón
           this.mailEnviado = res.mailEnviado;
           this.cargarRequerimiento();
           this.dialogService.alert(
@@ -79,7 +84,10 @@ export class VerRequerimientoComponent implements OnInit {
             'Estado actualizado',
           );
         },
-        error: (err) => this.dialogService.errorGenerico(err),
+        error: (err) => {
+          this.guardando = false;
+          this.dialogService.errorGenerico(err);
+        },
       });
   }
 }

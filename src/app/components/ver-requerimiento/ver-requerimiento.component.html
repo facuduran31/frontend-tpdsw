@@ -88,7 +88,9 @@
           ></textarea>
         </mat-form-field>
 
-        <button type="button" class="btn btn-primary" (click)="atender()">Guardar</button>
+        <button type="button" class="btn btn-primary" [disabled]="guardando" (click)="atender()">
+          Guardar
+        </button>
       </form>
     </div>
   </div>

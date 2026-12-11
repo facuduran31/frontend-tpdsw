@@ -19,6 +19,9 @@ export class AddMaquinaVirtualComponent implements OnInit {
 
   isEdit: boolean = false;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   constructor(
     private maquinasService: MaquinasVirtualesService,
     private route: ActivatedRoute,
@@ -62,11 +65,15 @@ export class AddMaquinaVirtualComponent implements OnInit {
   }
 
   onSubmit(): void {
+    this.guardando = true;
     this.maquinasService
       .guardarMaquinaVirtual(this.maquinaVirtual, this.isEdit)
       .subscribe({
         next: () => this.openMaquinaGuardadaModal(this.isEdit),
-        error: (err) => this.dialogService.errorGenerico(err),
+        error: (err) => {
+          this.guardando = false;
+          this.dialogService.errorGenerico(err);
+        },
       });
   }
 }

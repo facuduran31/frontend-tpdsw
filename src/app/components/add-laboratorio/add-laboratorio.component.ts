@@ -17,6 +17,9 @@ export class AddLaboratorioComponent implements OnInit {
 
   isEdit: boolean = false;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   constructor(
     private laboratoriosService: LaboratorioService,
     private route: ActivatedRoute,
@@ -61,11 +64,15 @@ export class AddLaboratorioComponent implements OnInit {
   }
 
   onSubmit(): void {
+    this.guardando = true;
     this.laboratoriosService
       .guardarLaboratorio(this.laboratorio, this.isEdit)
       .subscribe({
         next: () => this.openLaboratorioGuardadoModal(this.isEdit),
-        error: (err) => this.dialogService.errorGenerico(err),
+        error: (err) => {
+          this.guardando = false;
+          this.dialogService.errorGenerico(err);
+        },
       });
   }
 }

@@ -46,7 +46,13 @@
           [(ngModel)]="maquinaVirtual.programas"
         ></textarea>
       </mat-form-field>
-      <button mat-raised-button color="primary" type="button" (click)="onSubmit()">
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        [disabled]="guardando"
+        (click)="onSubmit()"
+      >
         Enviar
       </button>
     </fieldset>

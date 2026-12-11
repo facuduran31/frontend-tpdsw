@@ -11,6 +11,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class AddRequerimientoComponent implements OnInit {
   isEdit: boolean = false;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   requerimiento: Requerimiento = {
     idRequerimiento: null,
     tipoRequerimiento: '',
@@ -118,11 +121,16 @@ export class AddRequerimientoComponent implements OnInit {
       return;
     }
 
+    this.guardando = true;
     this.requerimientoService
       .guardarRequerimiento(this.datosParaEnviar(), this.requerimiento.idRequerimiento)
       .subscribe({
+        // Si sale bien no se libera el botón: la pantalla navega a otra
         next: () => this.openRequerimientoGuardadoModal(this.isEdit),
-        error: (err) => this.dialogService.errorGenerico(err),
+        error: (err) => {
+          this.guardando = false;
+          this.dialogService.errorGenerico(err);
+        },
       });
   }
 

@@ -26,6 +26,9 @@ export class AddComputadoraComponent implements OnInit {
 
   isEdit: boolean = false;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   imgURL: string = 'assets/img/noimage.jpg';
 
   constructor(
@@ -83,11 +86,15 @@ export class AddComputadoraComponent implements OnInit {
   guardarComputadora(): void {
     this.computadorasService.guardarComputadora(this.computadora, this.isEdit).subscribe({
       next: () => this.openComputadoraGuardadoModal(this.isEdit),
-      error: (err) => this.dialogService.errorGenerico(err),
+      error: (err) => {
+        this.guardando = false;
+        this.dialogService.errorGenerico(err);
+      },
     });
   }
 
   onSubmit(): void {
+    this.guardando = true;
     if (!this.archivo) {
       this.guardarComputadora();
       return;
@@ -98,7 +105,10 @@ export class AddComputadoraComponent implements OnInit {
         this.computadora.imagen = respuesta.imagen;
         this.guardarComputadora();
       },
-      error: (err) => this.dialogService.errorGenerico(err),
+      error: (err) => {
+        this.guardando = false;
+        this.dialogService.errorGenerico(err);
+      },
     });
   }
 }

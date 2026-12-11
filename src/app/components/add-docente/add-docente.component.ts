@@ -21,6 +21,9 @@ export class AddDocenteComponent implements OnInit {
 
   isEdit: boolean = false;
 
+  // Mientras se espera la respuesta de la API el botón queda deshabilitado (evita el doble envío)
+  guardando: boolean = false;
+
   constructor(
     private docentesService: DocentesService,
     private route: ActivatedRoute,
@@ -63,6 +66,7 @@ export class AddDocenteComponent implements OnInit {
       delete datos.password;
     }
 
+    this.guardando = true;
     this.docentesService.guardarDocente(datos, this.isEdit).subscribe({
       next: () => {
         const mensaje = this.isEdit
@@ -73,7 +77,10 @@ export class AddDocenteComponent implements OnInit {
           .then(() => this.router.navigate(['/docentes']));
       },
       // Legajo o email repetidos llegan como 409 con el motivo en "mensaje".
-      error: (err) => this.dialogService.errorGenerico(err),
+      error: (err) => {
+        this.guardando = false;
+        this.dialogService.errorGenerico(err);
+      },
     });
   }
 }
