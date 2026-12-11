@@ -46,10 +46,10 @@
         />
       </mat-form-field>
       <div class="form-group">
-        <label for="imagen" class="form-label">Imagen (opcional):</label>
+        <label for="imagen" class="form-label">Imagen (opcional, JPG, PNG o WebP de hasta 5 MB):</label>
         <input
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           class="form-control"
           id="imagen"
           (change)="selectImage($event)"

@@ -83,11 +83,18 @@ export class AddComputadoraComponent implements OnInit {
     }
   }
 
-  guardarComputadora(): void {
+  // idImagenNueva: la imagen recién subida para esta computadora, si hay una.
+  // imagenAnterior: la ruta que tenía antes, para dejarla como estaba si el guardado falla.
+  guardarComputadora(idImagenNueva: number | null = null, imagenAnterior: string | null = null): void {
     this.computadorasService.guardarComputadora(this.computadora, this.isEdit).subscribe({
       next: () => this.openComputadoraGuardadoModal(this.isEdit),
       error: (err) => {
         this.guardando = false;
+        // La imagen ya se había subido pero la computadora no se guardó: se borra para no dejarla huérfana
+        if (idImagenNueva !== null) {
+          this.archivosService.eliminarImagen(idImagenNueva).subscribe();
+          this.computadora.imagen = imagenAnterior;
+        }
         this.dialogService.errorGenerico(err);
       },
     });
@@ -100,10 +107,12 @@ export class AddComputadoraComponent implements OnInit {
       return;
     }
     // Primero se sube la imagen; si falla no se guarda la computadora.
+    // La imagen que tenía antes (al editar) la borra la API cuando la computadora se guarda con la nueva.
     this.archivosService.subirImagen(this.archivo).subscribe({
       next: (respuesta) => {
+        const imagenAnterior = this.computadora.imagen;
         this.computadora.imagen = respuesta.imagen;
-        this.guardarComputadora();
+        this.guardarComputadora(respuesta.id, imagenAnterior);
       },
       error: (err) => {
         this.guardando = false;
